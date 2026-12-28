@@ -1,0 +1,370 @@
+import type { Metadata } from 'next';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
+import EnquireButton from '../components/EnquireButton';
+import EnquiryForm from '../components/EnquiryForm';
+import { BASE_PATH } from '../lib/base-path';
+
+export const metadata: Metadata = {
+  title: 'Evening Ganga Aarti in Varanasi | Ganga Aarti',
+  description:
+    'Book the evening Ganga Aarti at Dashashwamedh Ghat, Varanasi — reserved front seats and private boats. Enquire on WhatsApp or call +91 91205 95762.',
+};
+
+const AARTI_ITEMS = [
+  'Ganga Aarti Front Seat — 2 Members (From ₹2,100)',
+  'Ganga Aarti Front Seat — 5 Members (From ₹4,200)',
+  'Private Boat Booking — Ganga Aarti, 3–4 Members (From ₹3,500)',
+];
+
+export default function HomePage() {
+  return (
+    <>
+      <Header brandName="Ganga Aarti" brandSub="— Varanasi —" active="aarti" />
+
+      <main>
+        {/* HERO */}
+        <section className="hero">
+          <img
+            className="hero-photo"
+            src={`${BASE_PATH}/images/ganga-aarti.jpg`}
+            alt="Evening Ganga Aarti at Dashashwamedh Ghat, Varanasi"
+          />
+          <div className="hero-inner">
+            <div className="wrap">
+              <p className="hero-eyebrow">Dashashwamedh Ghat &nbsp;•&nbsp; Varanasi</p>
+              <h1>
+                <span className="english">
+                  Evening Ganga Aarti at
+                  <br />
+                  <em>Dashashwamedh Ghat</em>
+                </span>
+              </h1>
+              <p className="lead">
+                Every evening at sunset —{' '}
+                <strong>about 6 PM in winter, 7 PM in summer</strong>. Reserved front-row seats on
+                the ghat, or your own private boat on the river.
+              </p>
+              <div className="hero-actions">
+                <a className="btn" href="#packages">
+                  Book Your Aarti →
+                </a>
+                <a
+                  className="btn-outline"
+                  href="https://wa.me/919120595762"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Chat on WhatsApp
+                </a>
+              </div>
+              <div className="chips">
+                <span className="chip">
+                  <b>Daily Aarti</b> at Sunset
+                </span>
+                <span className="chip">
+                  <b>Reserved Seating</b> &amp; Boats
+                </span>
+                <span className="chip">
+                  Assistance on <b>Call &amp; WhatsApp</b>
+                </span>
+              </div>
+              <p className="hero-note">Dashashwamedh Ghat, Varanasi &nbsp;•&nbsp; Daily at Sunset</p>
+            </div>
+          </div>
+        </section>
+
+        {/* SHLOKA */}
+        <section className="band" aria-label="Shloka">
+          <p className="hindi">
+            ॐ जय गंगे माता, जय गंगे माता।
+            <br />
+            जो भक्त तेरा स्मरण करे, वह सुख शांति पाता॥
+          </p>
+          <p className="trans">
+            O Jai Gange Mata, Jai Gange Mata — Whoever remembers you with devotion, attains peace
+            and happiness.
+          </p>
+        </section>
+
+        {/* STORY */}
+        <section className="section">
+          <div className="wrap split">
+            <div>
+              <p className="eyebrow">Sacred River &nbsp;•&nbsp; Living Faith</p>
+              <h2>
+                The Story of Maa Ganga
+              </h2>
+              <p>
+                Maa Ganga is believed to have descended from the heavens through the matted locks
+                of Lord Shiva, who released her to flow upon the earth to cleanse and liberate all
+                beings. Revered as Mother, she nourishes Varanasi and all who come to her banks.
+              </p>
+              <p>
+                Every evening at Dashashwamedh Ghat, the aarti is offered to thank Maa Ganga for
+                her grace — with fire, flowers, chants and conch shells echoing along the ghats.
+              </p>
+              <div className="mini-list">
+                <div>
+                  <b>River of Salvation</b>Mokshadayini
+                </div>
+                <div>
+                  <b>Aarti of Light</b>Gratitude to the Divine
+                </div>
+                <div>
+                  <b>A Blessing for All</b>Peace, Purity &amp; New Beginnings
+                </div>
+              </div>
+            </div>
+            <figure className="framed">
+              <img
+                src={`${BASE_PATH}/images/ghat-sunrise.jpg`}
+                alt="Sunrise over the Ganges, Varanasi"
+              />
+              <figcaption>Sunrise over the Ganges, Varanasi</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        {/* PACKAGES */}
+        <section className="section maroon" id="packages">
+          <div className="wrap">
+            <div className="section-head">
+              <div className="ornament">✦</div>
+              <h2>
+                Choose Your <em>Aarti</em>
+              </h2>
+              <p>
+                Simple, reserved arrangements for the evening aarti — seats on the ghat or your
+                own boat on the river.
+              </p>
+            </div>
+            <div className="cards">
+              <article className="card">
+                <img
+                  src={`${BASE_PATH}/images/aarti-gallery-1.jpg`}
+                  alt="Ganga Aarti front seat at Dashashwamedh Ghat"
+                />
+                <div className="card-body">
+                  <span className="tag">Most Booked</span>
+                  <h3>
+                    Ganga Aarti Front Seat <span className="sub">2 Members</span>
+                  </h3>
+                  <ul className="tick">
+                    <li>Front ghat seating</li>
+                    <li>Close view of the aarti</li>
+                    <li>Evening, daily at sunset</li>
+                  </ul>
+                  <p className="price">
+                    From <strong>₹2,100</strong> <span className="per">per arrangement</span>
+                  </p>
+                  <div className="card-actions">
+                    <EnquireButton item="Ganga Aarti Front Seat — 2 Members (From ₹2,100)" />
+                    <div className="card-links">
+                      <a href="tel:+919120595762">Call</a>
+                      <a
+                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20Ganga%20Aarti%20Front%20Seat%20%E2%80%94%202%20Members%20(From%20%E2%82%B92%2C100)."
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article className="card">
+                <img
+                  src={`${BASE_PATH}/images/aarti-gallery-2.jpg`}
+                  alt="Priests performing the Ganga Aarti with tiered lamps"
+                />
+                <div className="card-body">
+                  <span className="tag">For Families</span>
+                  <h3>
+                    Ganga Aarti Front Seat <span className="sub">5 Members</span>
+                  </h3>
+                  <ul className="tick">
+                    <li>Front ghat seating</li>
+                    <li>Ideal for family / group</li>
+                    <li>Evening, daily at sunset</li>
+                  </ul>
+                  <p className="price">
+                    From <strong>₹4,200</strong> <span className="per">per arrangement</span>
+                  </p>
+                  <div className="card-actions">
+                    <EnquireButton item="Ganga Aarti Front Seat — 5 Members (From ₹4,200)" />
+                    <div className="card-links">
+                      <a href="tel:+919120595762">Call</a>
+                      <a
+                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20Ganga%20Aarti%20Front%20Seat%20%E2%80%94%205%20Members%20(From%20%E2%82%B94%2C200)."
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article className="card">
+                <img
+                  src={`${BASE_PATH}/images/boat-ride.jpg`}
+                  alt="Private boat on the Ganges during the evening aarti"
+                />
+                <div className="card-body">
+                  <span className="tag">Private Experience</span>
+                  <h3>
+                    Private Boat Booking{' '}
+                    <span className="sub">Ganga Aarti • 3–4 Members</span>
+                  </h3>
+                  <ul className="tick">
+                    <li>Private boat on the river</li>
+                    <li>Best aarti view from water</li>
+                    <li>Evening, daily at sunset</li>
+                  </ul>
+                  <p className="price">
+                    From <strong>₹3,500</strong> <span className="per">per arrangement</span>
+                  </p>
+                  <div className="card-actions">
+                    <EnquireButton item="Private Boat Booking — Ganga Aarti, 3–4 Members (From ₹3,500)" />
+                    <div className="card-links">
+                      <a href="tel:+919120595762">Call</a>
+                      <a
+                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20Private%20Boat%20Booking%20%E2%80%94%20Ganga%20Aarti%20(3%E2%80%934%20Members%2C%20From%20%E2%82%B93%2C500)."
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* BOAT BAND */}
+        <section className="boat-band">
+          <img
+            src={`${BASE_PATH}/images/evening-ghat.jpg`}
+            alt="Boats on the Ganges at dusk, Varanasi"
+          />
+          <div className="wrap">
+            <div>
+              <p className="hero-eyebrow">On the River</p>
+              <h2>
+                Watch the Aarti
+                <br />
+                from <em>Your Own Boat</em>
+              </h2>
+              <p>A quiet, close view of the flames, chants and reflections — from the water.</p>
+              <div className="boat-actions">
+                <EnquireButton
+                  item="Private Boat Booking — Ganga Aarti, 3–4 Members (From ₹3,500)"
+                  className="btn"
+                >
+                  Enquire about a boat →
+                </EnquireButton>
+                <a className="phone" href="tel:+919120595762">
+                  +91 91205 95762
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* GALLERY */}
+        <section className="section">
+          <div className="wrap">
+            <div className="section-head">
+              <div className="ornament">✦</div>
+              <h2>
+                <em>Gallery</em>
+              </h2>
+              <p>Moments from the aarti, the ghats and the river.</p>
+            </div>
+            <div className="gallery">
+              <figure>
+                <img
+                  src={`${BASE_PATH}/images/aarti-gallery-3.jpg`}
+                  alt="The Aarti Deepam — tiered lamps at the Ganga Aarti"
+                />
+                <figcaption>The Aarti Deepam</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src={`${BASE_PATH}/images/aarti-gallery-4.jpg`}
+                  alt="Diyas of devotion at the Ganga Aarti"
+                />
+                <figcaption>Diyas of Devotion</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src={`${BASE_PATH}/images/aarti-gallery-5.jpg`}
+                  alt="Boats on the Ganges"
+                />
+                <figcaption>Boats on the Ganges</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src={`${BASE_PATH}/images/aarti-gallery-7.jpg`}
+                  alt="Fire and chant at the Ganga Aarti"
+                />
+                <figcaption>Fire &amp; Chant</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src={`${BASE_PATH}/images/aarti-gallery-8.jpg`}
+                  alt="Dashashwamedh Ghat in the evening"
+                />
+                <figcaption>Dashashwamedh Ghat</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src={`${BASE_PATH}/images/aarti-gallery-9.jpg`}
+                  alt="A diya floating on the river"
+                />
+                <figcaption>A Diya on the River</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        {/* BOOKING DETAILS */}
+        <section className="details-strip">
+          <div className="wrap">
+            <div className="detail">
+              <b>Open 7 days a week</b>
+              <span>Aarti daily, evening at sunset</span>
+            </div>
+            <div className="detail">
+              <b>Bookings 7:00 am to 6:00 pm</b>
+              <span>Enquire on the day for same evening</span>
+            </div>
+            <div className="detail">
+              <b>Call or WhatsApp</b>
+              <span>
+                <a href="tel:+919120595762">+91 91205 95762</a>
+              </span>
+            </div>
+            <div className="detail">
+              <b>No payment online — enquire only</b>
+              <span>We confirm your booking on call</span>
+            </div>
+          </div>
+        </section>
+
+        {/* ENQUIRY */}
+        <EnquiryForm kind="aarti" items={AARTI_ITEMS} />
+      </main>
+
+      <Footer
+        brand="Ganga Aarti — Varanasi"
+        small="© Genoviq Social Vision Trust • Evening Ganga Aarti, Dashashwamedh Ghat, Varanasi"
+      />
+    </>
+  );
+}
