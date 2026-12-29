@@ -30,7 +30,7 @@ export default function BookACarPage() {
           <img
             className="hero-photo"
             src={`${BASE_PATH}/images/cars-hero.jpg`}
-            alt="A clean car on a Varanasi road beside the ghats at golden hour"
+            alt="White sedan driving on the road along the Varanasi ghats"
           />
           <div className="hero-inner">
             <div className="wrap">
@@ -105,16 +105,6 @@ export default function BookACarPage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Hatchback — Swift" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20booking%20a%20Hatchback%20%E2%80%94%20Swift."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>
@@ -135,16 +125,6 @@ export default function BookACarPage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Sedan — Swift Dzire" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20booking%20a%20Sedan%20%E2%80%94%20Swift%20Dzire."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>
@@ -165,16 +145,6 @@ export default function BookACarPage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="SUV — Innova Crysta" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20booking%20an%20SUV%20%E2%80%94%20Innova%20Crysta."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>
@@ -193,16 +163,6 @@ export default function BookACarPage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Tempo Traveller" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20booking%20a%20Tempo%20Traveller."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>
@@ -223,16 +183,6 @@ export default function BookACarPage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Luxury Sedan — Mercedes-Benz / Audi A6" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20booking%20a%20Luxury%20Sedan%20%E2%80%94%20Mercedes-Benz%20%2F%20Audi%20A6."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>

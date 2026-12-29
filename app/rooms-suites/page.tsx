@@ -29,7 +29,7 @@ export default function RoomsSuitesPage() {
           <img
             className="hero-photo"
             src={`${BASE_PATH}/images/rooms-hero.jpg`}
-            alt="An elegant hotel room with warm lighting and a view of the Ganges"
+            alt="Hotel bedroom with a carved wooden headboard, draped canopy and warm lighting"
           />
           <div className="hero-inner">
             <div className="wrap">
@@ -105,16 +105,6 @@ export default function RoomsSuitesPage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Standard Room (₹2,499 per night)" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20the%20Standard%20Room%20(%E2%82%B92%2C499%20per%20night)."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>
@@ -139,16 +129,6 @@ export default function RoomsSuitesPage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Deluxe Room (₹3,499 per night)" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20the%20Deluxe%20Room%20(%E2%82%B93%2C499%20per%20night)."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>
@@ -173,16 +153,6 @@ export default function RoomsSuitesPage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Premium Room (₹4,999 per night)" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20the%20Premium%20Room%20(%E2%82%B94%2C999%20per%20night)."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>
@@ -207,16 +177,6 @@ export default function RoomsSuitesPage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Suite (₹7,999 per night)" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20the%20Suite%20(%E2%82%B97%2C999%20per%20night)."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>

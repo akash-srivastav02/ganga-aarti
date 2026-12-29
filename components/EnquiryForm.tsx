@@ -71,11 +71,7 @@ const CONFIGS: Record<EnquiryKind, EnquiryConfig> = {
       </>,
     ],
     darkSection: false,
-    formTitle: (
-      <>
-        Enquire about the <em>Ganga Aarti</em>
-      </>
-    ),
+    formTitle: null,
     formSub: 'Fill this quick form — we will reply on WhatsApp.',
     itemLabel: 'Package',
     itemPlaceholder: 'Select a package',
@@ -186,7 +182,7 @@ const CONFIGS: Record<EnquiryKind, EnquiryConfig> = {
       </>
     ),
     intro:
-      'Share your date and route — we will confirm availability, final fare and pickup details on WhatsApp within minutes.',
+      'Share your date and route — we will confirm availability, final fare and pickup details on WhatsApp within 12 hours.',
     contactLines: [
       <>
         <b>Airport, station &amp; hotel</b> pickup
@@ -200,11 +196,7 @@ const CONFIGS: Record<EnquiryKind, EnquiryConfig> = {
       ADDRESS_LINE,
     ],
     darkSection: true,
-    formTitle: (
-      <>
-        Enquire about a <em>car</em>
-      </>
-    ),
+    formTitle: null,
     formSub: 'Share your details — we will confirm the driver and timings.',
     itemLabel: 'Car',
     itemPlaceholder: 'Select a car',
@@ -248,11 +240,7 @@ const CONFIGS: Record<EnquiryKind, EnquiryConfig> = {
       </>,
     ],
     darkSection: true,
-    formTitle: (
-      <>
-        Enquire about a <em>room</em>
-      </>
-    ),
+    formTitle: null,
     formSub: 'Share your details — we will confirm availability and the best price.',
     itemLabel: 'Room',
     itemPlaceholder: 'Select a room',
@@ -404,7 +392,7 @@ export default function EnquiryForm({ kind, items }: { kind: EnquiryKind; items:
           {config.closing ? <p>{config.closing}</p> : null}
         </div>
         <div className="form-card">
-          <h3>{config.formTitle}</h3>
+          {config.formTitle ? <h3>{config.formTitle}</h3> : null}
           <p className="form-sub">{config.formSub}</p>
           <form id="enquiryForm" noValidate onSubmit={handleSubmit}>
             {config.layout === 'aarti' && (

@@ -107,16 +107,6 @@ export default function TemplesPage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Kashi Vishwanath Temple (₹999 per visit)" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20a%20visit%20to%20Kashi%20Vishwanath%20Temple%20(%E2%82%B9999%20per%20visit)."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>
@@ -135,16 +125,6 @@ export default function TemplesPage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Annapurna Temple (₹499 per visit)" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20a%20visit%20to%20Annapurna%20Temple%20(%E2%82%B9499%20per%20visit)."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>
@@ -163,16 +143,6 @@ export default function TemplesPage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Sankat Mochan Hanuman Temple (₹499 per visit)" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20a%20visit%20to%20Sankat%20Mochan%20Hanuman%20Temple%20(%E2%82%B9499%20per%20visit)."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>
@@ -191,16 +161,6 @@ export default function TemplesPage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Kaal Bhairav Temple (₹499 per visit)" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20a%20visit%20to%20Kaal%20Bhairav%20Temple%20(%E2%82%B9499%20per%20visit)."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>
@@ -216,16 +176,6 @@ export default function TemplesPage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Durga Temple (₹499 per visit)" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20a%20visit%20to%20Durga%20Temple%20(%E2%82%B9499%20per%20visit)."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>
@@ -244,16 +194,6 @@ export default function TemplesPage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Tulsi Manas Mandir (₹499 per visit)" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20a%20visit%20to%20Tulsi%20Manas%20Mandir%20(%E2%82%B9499%20per%20visit)."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>

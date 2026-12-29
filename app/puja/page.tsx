@@ -101,16 +101,6 @@ export default function PujaPage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Rudrabhishek" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20Rudrabhishek."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>
@@ -129,16 +119,6 @@ export default function PujaPage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Mangala Aarti Puja" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20Mangala%20Aarti%20Puja."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>
@@ -157,16 +137,6 @@ export default function PujaPage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Maha Mrityunjaya Jaap" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20Maha%20Mrityunjaya%20Jaap."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>
@@ -185,16 +155,6 @@ export default function PujaPage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Satyanarayan Katha" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20Satyanarayan%20Katha."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>
@@ -213,16 +173,6 @@ export default function PujaPage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Ganga Aarti Puja" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20Ganga%20Aarti%20Puja."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>
@@ -241,16 +191,6 @@ export default function PujaPage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Kashi Vishwanath Darshan Puja" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20Kashi%20Vishwanath%20Darshan%20Puja."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>

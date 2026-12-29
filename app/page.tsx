@@ -160,16 +160,6 @@ export default function HomePage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Ganga Aarti Front Seat — 2 Members (From ₹2,100)" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20Ganga%20Aarti%20Front%20Seat%20%E2%80%94%202%20Members%20(From%20%E2%82%B92%2C100)."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>
@@ -194,16 +184,6 @@ export default function HomePage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Ganga Aarti Front Seat — 5 Members (From ₹4,200)" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20Ganga%20Aarti%20Front%20Seat%20%E2%80%94%205%20Members%20(From%20%E2%82%B94%2C200)."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>
@@ -229,16 +209,6 @@ export default function HomePage() {
                   </p>
                   <div className="card-actions">
                     <EnquireButton item="Private Boat Booking — Ganga Aarti, 3–4 Members (From ₹3,500)" />
-                    <div className="card-links">
-                      <a href="tel:+919120595762">Call</a>
-                      <a
-                        href="https://wa.me/919120595762?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20Private%20Boat%20Booking%20%E2%80%94%20Ganga%20Aarti%20(3%E2%80%934%20Members%2C%20From%20%E2%82%B93%2C500)."
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
                   </div>
                 </div>
               </article>
