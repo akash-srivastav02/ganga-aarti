@@ -227,14 +227,27 @@ a:hover { color: var(--saffron); }
   font-size: 14px;
   color: var(--muted);
 }
-.chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.chips { display: flex; gap: 8px 22px; flex-wrap: wrap; margin-top: 20px; }
+/* plain text with a gold dot — not a button: the chips carry no link */
 .chip {
-  border: 1px solid var(--gold-line);
-  background: rgba(0, 0, 0, 0.35);
-  color: var(--cream);
-  border-radius: 999px;
-  padding: 7px 16px;
+  position: relative;
+  border: none;
+  background: none;
+  color: var(--cream-soft);
+  border-radius: 0;
+  padding: 0 0 0 14px;
   font-size: 14px;
+}
+.chip::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
 }
 .chip b { color: var(--gold); }
 
