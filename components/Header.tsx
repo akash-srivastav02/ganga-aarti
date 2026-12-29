@@ -1,4 +1,8 @@
+'use client';
+
 import Link from 'next/link';
+import { useEffect, useRef } from 'react';
+import { BASE_PATH } from '../lib/base-path';
 
 export type NavKey = 'aarti' | 'puja' | 'temples' | 'car' | 'rooms';
 
@@ -10,53 +14,46 @@ const NAV: { key: NavKey; href: string; label: string }[] = [
   { key: 'rooms', href: '/rooms-suites', label: 'Rooms & Suites' },
 ];
 
-export default function Header({
-  brandName,
-  brandSub,
-  active,
-}: {
-  brandName: string;
-  brandSub: string;
-  active: NavKey;
-}) {
+export default function Header({ active }: { active: NavKey }) {
+  const navRef = useRef<HTMLElement>(null);
+  // keep the current page visible in the scrolling nav on phones
+  useEffect(() => {
+    const nav = navRef.current;
+    const current = nav?.querySelector<HTMLElement>('.active');
+    if (nav && current) nav.scrollLeft = current.offsetLeft - nav.offsetLeft - 16;
+  }, []);
+
   return (
     <>
-      <div className="topbar">
-        <div className="wrap">
-          <span>
-            Powered by Genoviq Social Vision Trust
-          </span>
-          <span>
-            <a href="tel:+919120595762">+91 91205 95762</a>
-          </span>
-        </div>
-      </div>
-
       <header className="site-header">
         <div className="wrap">
           <Link className="brand" href="/">
-            <span>
-              <span className="brand-name">{brandName}</span>
-              <br />
-              <span className="brand-sub">{brandSub}</span>
-            </span>
+            <img src={`${BASE_PATH}/brand/logo-dark-bg.svg`} alt="Ganga Aarti, Varanasi" />
           </Link>
-          <nav className="main-nav" aria-label="Main navigation">
+          <nav ref={navRef} className="main-nav" aria-label="Main navigation">
             {NAV.map((item) => (
               <Link
                 key={item.key}
                 href={item.href}
                 className={item.key === active ? 'active' : undefined}
+                aria-current={item.key === active ? 'page' : undefined}
               >
                 {item.label}
               </Link>
             ))}
           </nav>
           <a className="btn btn-sm" href="#enquire">
-            Enquire Now →
+            Enquire now
           </a>
         </div>
       </header>
+      <nav className="mobile-bar" aria-label="Quick contact">
+        <a href="tel:+919120595762">Call</a>
+        <a href="https://wa.me/919120595762" target="_blank" rel="noopener">
+          WhatsApp
+        </a>
+        <a href="#enquire">Enquire</a>
+      </nav>
     </>
   );
 }

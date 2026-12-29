@@ -23,7 +23,7 @@ const PUJA_ITEMS = [
 export default function PujaPage() {
   return (
     <>
-      <Header brandName="Puja in Kashi" brandSub="— Varanasi —" active="puja" />
+      <Header active="puja" />
 
       <main>
         {/* HERO */}
@@ -88,7 +88,7 @@ export default function PujaPage() {
             </div>
             <div className="cards">
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/puja-rudrabhishek.jpg`}
                   alt="Rudrabhishek puja at Kashi Vishwanath Temple"
                 />
@@ -96,6 +96,9 @@ export default function PujaPage() {
                   <h3>Rudrabhishek</h3>
                   <p className="meta">Kashi Vishwanath Temple</p>
                   <p className="meta">1.5 Hours</p>
+                  <p className="price">
+                    <strong>From ₹1,100</strong>
+                  </p>
                   <div className="card-actions">
                     <EnquireButton item="Rudrabhishek" />
                     <div className="card-links">
@@ -113,7 +116,7 @@ export default function PujaPage() {
               </article>
 
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/puja-mangala-aarti.jpg`}
                   alt="Mangala Aarti Puja at Kashi Vishwanath Temple"
                 />
@@ -121,6 +124,9 @@ export default function PujaPage() {
                   <h3>Mangala Aarti Puja</h3>
                   <p className="meta">Kashi Vishwanath Temple</p>
                   <p className="meta">45 Minutes</p>
+                  <p className="price">
+                    <strong>From ₹1,100</strong>
+                  </p>
                   <div className="card-actions">
                     <EnquireButton item="Mangala Aarti Puja" />
                     <div className="card-links">
@@ -138,7 +144,7 @@ export default function PujaPage() {
               </article>
 
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/puja-maha-mrityunjaya.jpg`}
                   alt="Maha Mrityunjaya Jaap"
                 />
@@ -146,6 +152,9 @@ export default function PujaPage() {
                   <h3>Maha Mrityunjaya Jaap</h3>
                   <p className="meta">At Your Stay / Kashi Vishwanath</p>
                   <p className="meta">2 Hours</p>
+                  <p className="price">
+                    <strong>From ₹1,100</strong>
+                  </p>
                   <div className="card-actions">
                     <EnquireButton item="Maha Mrityunjaya Jaap" />
                     <div className="card-links">
@@ -163,7 +172,7 @@ export default function PujaPage() {
               </article>
 
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/puja-satyanarayan.jpg`}
                   alt="Satyanarayan Katha"
                 />
@@ -171,6 +180,9 @@ export default function PujaPage() {
                   <h3>Satyanarayan Katha</h3>
                   <p className="meta">Your Home / Ghat Venue</p>
                   <p className="meta">1.5 Hours</p>
+                  <p className="price">
+                    <strong>From ₹1,100</strong>
+                  </p>
                   <div className="card-actions">
                     <EnquireButton item="Satyanarayan Katha" />
                     <div className="card-links">
@@ -188,7 +200,7 @@ export default function PujaPage() {
               </article>
 
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/puja-ganga-aarti.jpg`}
                   alt="Ganga Aarti Puja at Dashashwamedh Ghat"
                 />
@@ -196,6 +208,9 @@ export default function PujaPage() {
                   <h3>Ganga Aarti Puja</h3>
                   <p className="meta">Dashashwamedh Ghat</p>
                   <p className="meta">1 Hour</p>
+                  <p className="price">
+                    <strong>From ₹1,100</strong>
+                  </p>
                   <div className="card-actions">
                     <EnquireButton item="Ganga Aarti Puja" />
                     <div className="card-links">
@@ -213,7 +228,7 @@ export default function PujaPage() {
               </article>
 
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/puja-darshan.jpg`}
                   alt="Kashi Vishwanath Darshan Puja"
                 />
@@ -221,6 +236,9 @@ export default function PujaPage() {
                   <h3>Kashi Vishwanath Darshan Puja</h3>
                   <p className="meta">Kashi Vishwanath Temple</p>
                   <p className="meta">1 Hour</p>
+                  <p className="price">
+                    <strong>From ₹1,100</strong>
+                  </p>
                   <div className="card-actions">
                     <EnquireButton item="Kashi Vishwanath Darshan Puja" />
                     <div className="card-links">
@@ -253,7 +271,7 @@ export default function PujaPage() {
       </main>
 
       <Footer
-        brand="Puja in Kashi — Varanasi"
+        brand="Ganga Aarti — Varanasi"
         small="© Genoviq Social Vision Trust • Sacred Pujas • Trusted Priests • Kashi Team Support"
       />
     </>

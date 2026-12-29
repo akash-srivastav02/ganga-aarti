@@ -23,7 +23,7 @@ const TEMPLE_ITEMS = [
 export default function TemplesPage() {
   return (
     <>
-      <Header brandName="Temples of Varanasi" brandSub="— Kashi • Divine • Heritage —" active="temples" />
+      <Header active="temples" />
 
       <main>
         {/* HERO */}
@@ -94,7 +94,7 @@ export default function TemplesPage() {
             </div>
             <div className="cards">
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/temple-vishwanath.jpg`}
                   alt="Kashi Vishwanath Temple"
                 />
@@ -122,7 +122,7 @@ export default function TemplesPage() {
               </article>
 
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/temple-annapurna.jpg`}
                   alt="Annapurna Temple"
                 />
@@ -150,7 +150,7 @@ export default function TemplesPage() {
               </article>
 
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/temple-sankat-mochan.jpg`}
                   alt="Sankat Mochan Hanuman Temple"
                 />
@@ -178,7 +178,7 @@ export default function TemplesPage() {
               </article>
 
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/temple-kaalbhairav.jpg`}
                   alt="Kaal Bhairav Temple"
                 />
@@ -206,9 +206,9 @@ export default function TemplesPage() {
               </article>
 
               <article className="card">
-                <img src={`${BASE_PATH}/images/temple-durga.jpg`} alt="Durga Temple" />
+                <img loading="lazy" src={`${BASE_PATH}/images/temple-durga.jpg`} alt="Durga Temple" />
                 <div className="card-body">
-                  <span className="tag">Shakti Peeth</span>
+                  <span className="tag">Durga Kund</span>
                   <h3>Durga Temple</h3>
                   <p className="desc">A vibrant red temple dedicated to Goddess Durga.</p>
                   <p className="price">
@@ -231,7 +231,7 @@ export default function TemplesPage() {
               </article>
 
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/temple-tulsi-manas.jpg`}
                   alt="Tulsi Manas Mandir"
                 />
@@ -273,7 +273,7 @@ export default function TemplesPage() {
         <EnquiryForm kind="temples" items={TEMPLE_ITEMS} />
       </main>
 
-      <Footer brand="Temples of Varanasi" small="© Genoviq Social Vision Trust • ॥ हर हर महादेव ॥" />
+      <Footer brand="Ganga Aarti — Varanasi" small="© Genoviq Social Vision Trust • ॥ हर हर महादेव ॥" />
     </>
   );
 }

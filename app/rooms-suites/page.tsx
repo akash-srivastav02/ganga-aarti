@@ -21,7 +21,7 @@ const ROOM_ITEMS = [
 export default function RoomsSuitesPage() {
   return (
     <>
-      <Header brandName="Rooms & Suites" brandSub="— Varanasi —" active="rooms" />
+      <Header active="rooms" />
 
       <main>
         {/* HERO */}
@@ -86,7 +86,7 @@ export default function RoomsSuitesPage() {
             </div>
             <div className="cards four">
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/room-standard.jpg`}
                   alt="Standard Room — City View"
                 />
@@ -120,7 +120,7 @@ export default function RoomsSuitesPage() {
               </article>
 
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/room-deluxe.jpg`}
                   alt="Deluxe Room — River View"
                 />
@@ -154,7 +154,7 @@ export default function RoomsSuitesPage() {
               </article>
 
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/room-premium.jpg`}
                   alt="Premium Room — Ganga View, Balcony"
                 />
@@ -188,7 +188,7 @@ export default function RoomsSuitesPage() {
               </article>
 
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/room-suite.jpg`}
                   alt="Suite — Private Sitting Area"
                 />
@@ -229,7 +229,7 @@ export default function RoomsSuitesPage() {
       </main>
 
       <Footer
-        brand="Rooms & Suites — Varanasi"
+        brand="Ganga Aarti — Varanasi"
         small="© Genoviq Social Vision Trust • Rooms & Suites — Varanasi • Comfort near the ghats, care from our local team."
       />
     </>

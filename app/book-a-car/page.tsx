@@ -22,7 +22,7 @@ const CAR_ITEMS = [
 export default function BookACarPage() {
   return (
     <>
-      <Header brandName="Book a Car" brandSub="— Varanasi —" active="car" />
+      <Header active="car" />
 
       <main>
         {/* HERO */}
@@ -90,7 +90,7 @@ export default function BookACarPage() {
             </div>
             <div className="cards five">
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/car-hatchback-swift.jpg`}
                   alt="Hatchback — Swift"
                 />
@@ -100,6 +100,9 @@ export default function BookACarPage() {
                   </h3>
                   <p className="desc">Ideal for couples &amp; quick city travel.</p>
                   <p className="meta">4 + 1 Seats &nbsp;•&nbsp; 1 Bag</p>
+                  <p className="price">
+                    <strong>From ₹1,999/day</strong>
+                  </p>
                   <div className="card-actions">
                     <EnquireButton item="Hatchback — Swift" />
                     <div className="card-links">
@@ -117,7 +120,7 @@ export default function BookACarPage() {
               </article>
 
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/car-sedan-dzire.jpg`}
                   alt="Sedan — Swift Dzire"
                 />
@@ -127,6 +130,9 @@ export default function BookACarPage() {
                   </h3>
                   <p className="desc">Perfect for families &amp; airport transfers.</p>
                   <p className="meta">4 + 1 Seats &nbsp;•&nbsp; 2 Bags</p>
+                  <p className="price">
+                    <strong>From ₹1,999/day</strong>
+                  </p>
                   <div className="card-actions">
                     <EnquireButton item="Sedan — Swift Dzire" />
                     <div className="card-links">
@@ -144,7 +150,7 @@ export default function BookACarPage() {
               </article>
 
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/car-suv-innova.jpg`}
                   alt="SUV — Innova Crysta"
                 />
@@ -154,6 +160,9 @@ export default function BookACarPage() {
                   </h3>
                   <p className="desc">Spacious comfort for group &amp; long drives.</p>
                   <p className="meta">6 + 1 Seats &nbsp;•&nbsp; 3 Bags</p>
+                  <p className="price">
+                    <strong>From ₹1,999/day</strong>
+                  </p>
                   <div className="card-actions">
                     <EnquireButton item="SUV — Innova Crysta" />
                     <div className="card-links">
@@ -171,7 +180,7 @@ export default function BookACarPage() {
               </article>
 
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/car-tempo-traveller.jpg`}
                   alt="Tempo Traveller"
                 />
@@ -179,6 +188,9 @@ export default function BookACarPage() {
                   <h3>Tempo Traveller</h3>
                   <p className="desc">Ideal for group tours, yatras &amp; weddings.</p>
                   <p className="meta">12 + 1 Seats &nbsp;•&nbsp; 12 Bags</p>
+                  <p className="price">
+                    <strong>From ₹1,999/day</strong>
+                  </p>
                   <div className="card-actions">
                     <EnquireButton item="Tempo Traveller" />
                     <div className="card-links">
@@ -196,7 +208,7 @@ export default function BookACarPage() {
               </article>
 
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/car-luxury-sedan.jpg`}
                   alt="Luxury Sedan — Mercedes-Benz / Audi A6"
                 />
@@ -206,6 +218,9 @@ export default function BookACarPage() {
                   </h3>
                   <p className="desc">For a premium experience.</p>
                   <p className="meta">4 + 1 Seats &nbsp;•&nbsp; 2 Bags</p>
+                  <p className="price">
+                    <strong>From ₹1,999/day</strong>
+                  </p>
                   <div className="card-actions">
                     <EnquireButton item="Luxury Sedan — Mercedes-Benz / Audi A6" />
                     <div className="card-links">
@@ -233,7 +248,7 @@ export default function BookACarPage() {
       </main>
 
       <Footer
-        brand="Book a Car — Varanasi"
+        brand="Ganga Aarti — Varanasi"
         small="© Genoviq Social Vision Trust • Varanasi, Uttar Pradesh"
       />
     </>

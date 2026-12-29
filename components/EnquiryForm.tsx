@@ -241,7 +241,7 @@ const CONFIGS: Record<EnquiryKind, EnquiryConfig> = {
         Call for quick help
       </>,
       <>
-        <b>Response</b> within a few hours
+        <b>Response</b> within 12 hours
       </>,
       <>
         <b>Near Kashi Vishwanath</b> &amp; Ghats
@@ -280,12 +280,19 @@ export default function EnquiryForm({ kind, items }: { kind: EnquiryKind; items:
   const [error, setError] = useState('');
 
   useEffect(() => {
+    const date = document.getElementById('date') as HTMLInputElement | null;
+    const now = new Date();
+    if (date)
+      date.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     return registerSelectItem((value: string) => {
       const sel = document.getElementById('item') as HTMLSelectElement | null;
       if (sel) sel.value = value;
+      const members = document.getElementById('members') as HTMLSelectElement | null;
+      const match = value.match(/(3–4|2|5) Members/);
+      if (members && match) members.value = `${match[1]} Members`;
       document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth' });
       window.setTimeout(() => {
-        document.getElementById('name')?.focus();
+        document.getElementById('name')?.focus({ preventScroll: true });
       }, 700);
     });
   }, []);
@@ -334,7 +341,16 @@ export default function EnquiryForm({ kind, items }: { kind: EnquiryKind; items:
   const itemField = (
     <div className="field">
       <label htmlFor="item">{config.itemLabel} *</label>
-      <select id="item" name="item" required>
+      <select
+        id="item"
+        name="item"
+        required
+        onChange={(ev) => {
+          const m = ev.target.value.match(/(3–4|2|5) Members/);
+          const sel = document.getElementById('members') as HTMLSelectElement | null;
+          if (sel && m) sel.value = `${m[1]} Members`;
+        }}
+      >
         <option value="">{config.itemPlaceholder}</option>
         {items.map((it) => (
           <option key={it} value={it}>
@@ -348,14 +364,14 @@ export default function EnquiryForm({ kind, items }: { kind: EnquiryKind; items:
   const nameField = (
     <div className="field">
       <label htmlFor="name">Name *</label>
-      <input type="text" id="name" name="name" placeholder={config.namePlaceholder} required />
+      <input type="text" autoComplete="name" id="name" name="name" placeholder={config.namePlaceholder} required />
     </div>
   );
 
   const phoneField = (
     <div className="field">
       <label htmlFor="phone">Phone / WhatsApp *</label>
-      <input type="tel" id="phone" name="phone" placeholder={config.phonePlaceholder} required />
+      <input type="tel" autoComplete="tel" id="phone" name="phone" placeholder={config.phonePlaceholder} required />
     </div>
   );
 
@@ -436,7 +452,7 @@ export default function EnquiryForm({ kind, items }: { kind: EnquiryKind; items:
               </>
             )}
             {messageField}
-            <div className={error ? 'form-error show' : 'form-error'}>{error}</div>
+            <div role="alert" className={error ? 'form-error show' : 'form-error'}>{error}</div>
             <div className="form-actions">
               <button type="submit" className="btn">
                 {config.submitLabel}

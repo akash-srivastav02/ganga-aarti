@@ -20,7 +20,7 @@ const AARTI_ITEMS = [
 export default function HomePage() {
   return (
     <>
-      <Header brandName="Ganga Aarti" brandSub="— Varanasi —" active="aarti" />
+      <Header active="aarti" />
 
       <main>
         {/* HERO */}
@@ -117,7 +117,7 @@ export default function HomePage() {
               </div>
             </div>
             <figure className="framed">
-              <img
+              <img loading="lazy"
                 src={`${BASE_PATH}/images/ghat-sunrise.jpg`}
                 alt="Sunrise over the Ganges, Varanasi"
               />
@@ -141,7 +141,7 @@ export default function HomePage() {
             </div>
             <div className="cards">
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/aarti-gallery-1.jpg`}
                   alt="Ganga Aarti front seat at Dashashwamedh Ghat"
                 />
@@ -175,7 +175,7 @@ export default function HomePage() {
               </article>
 
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/aarti-gallery-2.jpg`}
                   alt="Priests performing the Ganga Aarti with tiered lamps"
                 />
@@ -209,7 +209,7 @@ export default function HomePage() {
               </article>
 
               <article className="card">
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/boat-ride.jpg`}
                   alt="Private boat on the Ganges during the evening aarti"
                 />
@@ -248,7 +248,7 @@ export default function HomePage() {
 
         {/* BOAT BAND */}
         <section className="boat-band">
-          <img
+          <img loading="lazy"
             src={`${BASE_PATH}/images/evening-ghat.jpg`}
             alt="Boats on the Ganges at dusk, Varanasi"
           />
@@ -288,42 +288,42 @@ export default function HomePage() {
             </div>
             <div className="gallery">
               <figure>
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/aarti-gallery-3.jpg`}
                   alt="The Aarti Deepam — tiered lamps at the Ganga Aarti"
                 />
                 <figcaption>The Aarti Deepam</figcaption>
               </figure>
               <figure>
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/aarti-gallery-4.jpg`}
                   alt="Diyas of devotion at the Ganga Aarti"
                 />
                 <figcaption>Diyas of Devotion</figcaption>
               </figure>
               <figure>
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/aarti-gallery-5.jpg`}
                   alt="Boats on the Ganges"
                 />
                 <figcaption>Boats on the Ganges</figcaption>
               </figure>
               <figure>
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/aarti-gallery-7.jpg`}
                   alt="Fire and chant at the Ganga Aarti"
                 />
                 <figcaption>Fire &amp; Chant</figcaption>
               </figure>
               <figure>
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/aarti-gallery-8.jpg`}
                   alt="Dashashwamedh Ghat in the evening"
                 />
                 <figcaption>Dashashwamedh Ghat</figcaption>
               </figure>
               <figure>
-                <img
+                <img loading="lazy"
                   src={`${BASE_PATH}/images/aarti-gallery-9.jpg`}
                   alt="A diya floating on the river"
                 />
