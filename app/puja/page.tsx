@@ -8,7 +8,7 @@ import { BASE_PATH } from '../../lib/base-path';
 export const metadata: Metadata = {
   title: 'Sacred Pujas in Kashi | Puja in Kashi',
   description:
-    'Book a puja in Varanasi with a trusted local priest — Rudrabhishek, Mangala Aarti, Maha Mrityunjaya Jaap and more, from ₹1,100 onwards. Enquire on WhatsApp or call +91 75189 66187.',
+    'Book a puja in Varanasi with a trusted local priest — Rudrabhishek, Mangala Aarti, Maha Mrityunjaya Jaap and more. Enquire on WhatsApp or call +91 75189 66187.',
 };
 
 const PUJA_ITEMS = [
@@ -42,10 +42,10 @@ export default function PujaPage() {
                 </span>
               </h1>
               <p className="lead">
-                Book a puja with a trusted local priest — <strong>from ₹1,100 onwards</strong>.
+                Book a puja with a trusted local priest.
               </p>
               <div className="hero-actions">
-                <a className="btn" href="#pujas">
+                <a className="btn" href="#enquire">
                   Book a Puja →
                 </a>
                 <a
@@ -88,17 +88,16 @@ export default function PujaPage() {
             </div>
             <div className="cards">
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/puja-rudrabhishek.jpg`}
-                  alt="Rudrabhishek puja at Kashi Vishwanath Temple"
-                />
+                <EnquireButton item="Rudrabhishek" className="img-btn" label="Enquire about Rudrabhishek">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/puja-rudrabhishek.jpg`}
+                    alt="Rudrabhishek puja at Kashi Vishwanath Temple"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <h3>Rudrabhishek</h3>
                   <p className="meta">Kashi Vishwanath Temple</p>
                   <p className="meta">1.5 Hours</p>
-                  <p className="price">
-                    <strong>From ₹1,100</strong>
-                  </p>
                   <div className="card-actions">
                     <EnquireButton item="Rudrabhishek" />
                   </div>
@@ -106,17 +105,16 @@ export default function PujaPage() {
               </article>
 
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/puja-mangala-aarti.jpg`}
-                  alt="Mangala Aarti Puja at Kashi Vishwanath Temple"
-                />
+                <EnquireButton item="Mangala Aarti Puja" className="img-btn" label="Enquire about Mangala Aarti Puja">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/puja-mangala-aarti.jpg`}
+                    alt="Mangala Aarti Puja at Kashi Vishwanath Temple"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <h3>Mangala Aarti Puja</h3>
                   <p className="meta">Kashi Vishwanath Temple</p>
                   <p className="meta">45 Minutes</p>
-                  <p className="price">
-                    <strong>From ₹1,100</strong>
-                  </p>
                   <div className="card-actions">
                     <EnquireButton item="Mangala Aarti Puja" />
                   </div>
@@ -124,17 +122,16 @@ export default function PujaPage() {
               </article>
 
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/puja-maha-mrityunjaya.jpg`}
-                  alt="Maha Mrityunjaya Jaap"
-                />
+                <EnquireButton item="Maha Mrityunjaya Jaap" className="img-btn" label="Enquire about Maha Mrityunjaya Jaap">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/puja-maha-mrityunjaya.jpg`}
+                    alt="Maha Mrityunjaya Jaap"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <h3>Maha Mrityunjaya Jaap</h3>
                   <p className="meta">At Your Stay / Kashi Vishwanath</p>
                   <p className="meta">2 Hours</p>
-                  <p className="price">
-                    <strong>From ₹1,100</strong>
-                  </p>
                   <div className="card-actions">
                     <EnquireButton item="Maha Mrityunjaya Jaap" />
                   </div>
@@ -142,17 +139,16 @@ export default function PujaPage() {
               </article>
 
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/puja-satyanarayan.jpg`}
-                  alt="Satyanarayan Katha"
-                />
+                <EnquireButton item="Satyanarayan Katha" className="img-btn" label="Enquire about Satyanarayan Katha">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/puja-satyanarayan.jpg`}
+                    alt="Satyanarayan Katha"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <h3>Satyanarayan Katha</h3>
                   <p className="meta">Your Home / Ghat Venue</p>
                   <p className="meta">1.5 Hours</p>
-                  <p className="price">
-                    <strong>From ₹1,100</strong>
-                  </p>
                   <div className="card-actions">
                     <EnquireButton item="Satyanarayan Katha" />
                   </div>
@@ -160,17 +156,16 @@ export default function PujaPage() {
               </article>
 
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/puja-ganga-aarti.jpg`}
-                  alt="Ganga Aarti Puja at Dashashwamedh Ghat"
-                />
+                <EnquireButton item="Ganga Aarti Puja" className="img-btn" label="Enquire about Ganga Aarti Puja">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/puja-ganga-aarti.jpg`}
+                    alt="Ganga Aarti Puja at Dashashwamedh Ghat"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <h3>Ganga Aarti Puja</h3>
                   <p className="meta">Dashashwamedh Ghat</p>
                   <p className="meta">1 Hour</p>
-                  <p className="price">
-                    <strong>From ₹1,100</strong>
-                  </p>
                   <div className="card-actions">
                     <EnquireButton item="Ganga Aarti Puja" />
                   </div>
@@ -178,17 +173,16 @@ export default function PujaPage() {
               </article>
 
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/puja-darshan.jpg`}
-                  alt="Kashi Vishwanath Darshan Puja"
-                />
+                <EnquireButton item="Kashi Vishwanath Darshan Puja" className="img-btn" label="Enquire about Kashi Vishwanath Darshan Puja">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/puja-darshan.jpg`}
+                    alt="Kashi Vishwanath Darshan Puja"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <h3>Kashi Vishwanath Darshan Puja</h3>
                   <p className="meta">Kashi Vishwanath Temple</p>
                   <p className="meta">1 Hour</p>
-                  <p className="price">
-                    <strong>From ₹1,100</strong>
-                  </p>
                   <div className="card-actions">
                     <EnquireButton item="Kashi Vishwanath Darshan Puja" />
                   </div>
@@ -210,10 +204,7 @@ export default function PujaPage() {
         <EnquiryForm kind="puja" items={PUJA_ITEMS} />
       </main>
 
-      <Footer
-        brand="Ganga Aarti — Varanasi"
-        small="© Ganga Aarti • Sacred Pujas • Trusted Priests • Kashi Team Support"
-      />
+      <Footer />
     </>
   );
 }

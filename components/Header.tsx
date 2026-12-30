@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { BASE_PATH } from '../lib/base-path';
 
-export type NavKey = 'aarti' | 'puja' | 'temples' | 'car' | 'rooms' | 'about' | 'gallery';
+export type NavKey = 'aarti' | 'puja' | 'temples' | 'car' | 'rooms' | 'about' | 'gallery' | 'pinddaan';
 
 const NAV: { key: NavKey; href: string; label: string }[] = [
   { key: 'aarti', href: '/', label: 'Ganga Aarti' },
@@ -14,6 +14,7 @@ const NAV: { key: NavKey; href: string; label: string }[] = [
   { key: 'rooms', href: '/rooms-suites', label: 'Rooms & Suites' },
   { key: 'about', href: '/about', label: 'About' },
   { key: 'gallery', href: '/gallery', label: 'Gallery' },
+  { key: 'pinddaan', href: '/pind-daan', label: 'Pind Daan' },
 ];
 
 export default function Header({ active }: { active: NavKey }) {

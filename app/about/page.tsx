@@ -15,18 +15,21 @@ const TESTIMONIALS = [
       'If money help a man to do well to others, it is of some value; but if not, it is simply a mass of evil, and the sooner it is got rid of, the better.',
     name: 'Das Gupta',
     role: 'Executive',
+    photo: 'testimonial-das-gupta.png',
   },
   {
     quote:
       'If money help a man to do well to others, it is of some value; but if not, it is simply a mass of evil, and the sooner it is got rid of, the better.',
     name: 'Prasenjit Chakraborty',
     role: 'Pandit',
+    photo: 'testimonial-prasenjit.png',
   },
   {
     quote:
       'If money help a man to do well to others, it is of some value; but if not, it is simply a mass of evil, and the sooner it is got rid of, the better.',
-    name: 'Mumbai',
-    role: '',
+    name: 'Rajat Kundu',
+    role: 'Pandit',
+    photo: 'testimonial-rajat-kundu.png',
   },
 ];
 
@@ -132,6 +135,10 @@ export default function AboutPage() {
               </h2>
               <p>Booking open 7 days, 7:00 am to 6:00 pm</p>
             </div>
+            <p style={{ textAlign: 'center', color: 'var(--cream-soft)', marginBottom: '20px' }}>
+              Contact person: <b style={{ color: 'var(--gold)' }}>Gaurav Pandey</b> — Varanasi,
+              Uttar Pradesh, India • Reg. No. UDYAM-UP-75-0105673
+            </p>
             <div
               style={{
                 display: 'flex',
@@ -142,6 +149,9 @@ export default function AboutPage() {
             >
               <a className="btn" href="tel:+917518966187">
                 Call +91 75189 66187
+              </a>
+              <a className="btn-outline" href="tel:8810701731">
+                Call 88107 01731
               </a>
               <a
                 className="btn-outline"
@@ -171,6 +181,12 @@ export default function AboutPage() {
               {TESTIMONIALS.map((t) => (
                 <article className="card" key={t.name}>
                   <div className="card-body">
+                    <img
+                      className="avatar"
+                      loading="lazy"
+                      src={`${BASE_PATH}/images/${t.photo}`}
+                      alt={t.name}
+                    />
                     <p className="desc">“{t.quote}”</p>
                     <h3>{t.name}</h3>
                     {t.role ? <p className="meta">{t.role}</p> : null}
@@ -182,10 +198,7 @@ export default function AboutPage() {
         </section>
       </main>
 
-      <Footer
-        brand="Ganga Aarti — Varanasi"
-        small="© Ganga Aarti • About the Ganga Aarti, Dashashwamedh Ghat, Varanasi"
-      />
+      <Footer />
     </>
   );
 }

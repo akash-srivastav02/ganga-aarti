@@ -8,14 +8,14 @@ import { BASE_PATH } from '../../lib/base-path';
 export const metadata: Metadata = {
   title: 'Rooms & Suites in Varanasi | Rooms & Suites',
   description:
-    'Comfortable stays near the ghats in Varanasi, handpicked by our local team — Standard, Deluxe, Premium rooms and Suites, from ₹2,499 per night onwards. Enquire on WhatsApp or call +91 75189 66187.',
+    'Comfortable stays near the ghats in Varanasi, handpicked by our local team — Standard, Deluxe, Premium rooms and Suites. Enquire on WhatsApp or call +91 75189 66187.',
 };
 
 const ROOM_ITEMS = [
-  'Standard Room (₹2,499 per night)',
-  'Deluxe Room (₹3,499 per night)',
-  'Premium Room (₹4,999 per night)',
-  'Suite (₹7,999 per night)',
+  'Standard Room',
+  'Deluxe Room',
+  'Premium Room',
+  'Suite',
 ];
 
 export default function RoomsSuitesPage() {
@@ -40,11 +40,10 @@ export default function RoomsSuitesPage() {
                 </span>
               </h1>
               <p className="lead">
-                Comfortable stays near the ghats, handpicked by our local team —{' '}
-                <strong>from ₹2,499 per night onwards</strong>.
+                Comfortable stays near the ghats, handpicked by our local team.
               </p>
               <div className="hero-actions">
-                <a className="btn" href="#rooms">
+                <a className="btn" href="#enquire">
                   Choose Your Stay ↓
                 </a>
                 <a
@@ -86,10 +85,12 @@ export default function RoomsSuitesPage() {
             </div>
             <div className="cards four">
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/room-standard.jpg`}
-                  alt="Standard Room — City View"
-                />
+                <EnquireButton item="Standard Room" className="img-btn" label="Enquire about Standard Room">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/room-standard.jpg`}
+                    alt="Standard Room — City View"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <h3>
                     Standard Room <span className="sub">City View</span>
@@ -100,20 +101,19 @@ export default function RoomsSuitesPage() {
                     <li>Air Conditioning</li>
                     <li>Tea / Coffee Maker</li>
                   </ul>
-                  <p className="price">
-                    <strong>₹2,499</strong> <span className="per">per night</span>
-                  </p>
                   <div className="card-actions">
-                    <EnquireButton item="Standard Room (₹2,499 per night)" />
+                    <EnquireButton item="Standard Room" />
                   </div>
                 </div>
               </article>
 
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/room-deluxe.jpg`}
-                  alt="Deluxe Room — River View"
-                />
+                <EnquireButton item="Deluxe Room" className="img-btn" label="Enquire about Deluxe Room">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/room-deluxe.jpg`}
+                    alt="Deluxe Room — River View"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <h3>
                     Deluxe Room <span className="sub">River View</span>
@@ -124,20 +124,19 @@ export default function RoomsSuitesPage() {
                     <li>Partial Ganga View</li>
                     <li>Complimentary Breakfast</li>
                   </ul>
-                  <p className="price">
-                    <strong>₹3,499</strong> <span className="per">per night</span>
-                  </p>
                   <div className="card-actions">
-                    <EnquireButton item="Deluxe Room (₹3,499 per night)" />
+                    <EnquireButton item="Deluxe Room" />
                   </div>
                 </div>
               </article>
 
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/room-premium.jpg`}
-                  alt="Premium Room — Ganga View, Balcony"
-                />
+                <EnquireButton item="Premium Room" className="img-btn" label="Enquire about Premium Room">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/room-premium.jpg`}
+                    alt="Premium Room — Ganga View, Balcony"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <h3>
                     Premium Room <span className="sub">Ganga View, Balcony</span>
@@ -148,20 +147,19 @@ export default function RoomsSuitesPage() {
                     <li>Full Ganga View</li>
                     <li>Premium Bath Amenities</li>
                   </ul>
-                  <p className="price">
-                    <strong>₹4,999</strong> <span className="per">per night</span>
-                  </p>
                   <div className="card-actions">
-                    <EnquireButton item="Premium Room (₹4,999 per night)" />
+                    <EnquireButton item="Premium Room" />
                   </div>
                 </div>
               </article>
 
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/room-suite.jpg`}
-                  alt="Suite — Private Sitting Area"
-                />
+                <EnquireButton item="Suite" className="img-btn" label="Enquire about Suite">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/room-suite.jpg`}
+                    alt="Suite — Private Sitting Area"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <h3>
                     Suite <span className="sub">Private Sitting Area</span>
@@ -172,11 +170,8 @@ export default function RoomsSuitesPage() {
                     <li>Separate Living Area</li>
                     <li>Panoramic River View</li>
                   </ul>
-                  <p className="price">
-                    <strong>₹7,999</strong> <span className="per">per night</span>
-                  </p>
                   <div className="card-actions">
-                    <EnquireButton item="Suite (₹7,999 per night)" />
+                    <EnquireButton item="Suite" />
                   </div>
                 </div>
               </article>
@@ -188,10 +183,7 @@ export default function RoomsSuitesPage() {
         <EnquiryForm kind="rooms" items={ROOM_ITEMS} />
       </main>
 
-      <Footer
-        brand="Ganga Aarti — Varanasi"
-        small="© Ganga Aarti • Rooms & Suites — Varanasi • Comfort near the ghats, care from our local team."
-      />
+      <Footer />
     </>
   );
 }

@@ -8,16 +8,16 @@ import { BASE_PATH } from '../../lib/base-path';
 export const metadata: Metadata = {
   title: 'Temples of Varanasi | Temples of Varanasi',
   description:
-    'Visit the sacred temples of Kashi with a local guide — Kashi Vishwanath, Annapurna, Sankat Mochan, Kaal Bhairav, Durga and Tulsi Manas Mandir, from ₹499 per visit onwards. Enquire on WhatsApp or call +91 75189 66187.',
+    'Visit the sacred temples of Kashi with a local guide — Kashi Vishwanath, Annapurna, Sankat Mochan, Kaal Bhairav, Durga and Tulsi Manas Mandir. Enquire on WhatsApp or call +91 75189 66187.',
 };
 
 const TEMPLE_ITEMS = [
-  'Kashi Vishwanath Temple (₹999 per visit)',
-  'Annapurna Temple (₹499 per visit)',
-  'Sankat Mochan Hanuman Temple (₹499 per visit)',
-  'Kaal Bhairav Temple (₹499 per visit)',
-  'Durga Temple (₹499 per visit)',
-  'Tulsi Manas Mandir (₹499 per visit)',
+  'Kashi Vishwanath Temple',
+  'Annapurna Temple',
+  'Sankat Mochan Hanuman Temple',
+  'Kaal Bhairav Temple',
+  'Durga Temple',
+  'Tulsi Manas Mandir',
 ];
 
 export default function TemplesPage() {
@@ -42,11 +42,10 @@ export default function TemplesPage() {
                 </span>
               </h1>
               <p className="lead">
-                Visit the sacred temples of Kashi with a local guide —{' '}
-                <strong>from ₹499 per visit onwards</strong>.
+                Visit the sacred temples of Kashi with a local guide.
               </p>
               <div className="hero-actions">
-                <a className="btn" href="#temples">
+                <a className="btn" href="#enquire">
                   Plan a Temple Visit →
                 </a>
                 <a
@@ -67,9 +66,6 @@ export default function TemplesPage() {
                 </span>
                 <span className="chip">
                   <b>Safe &amp;</b> Devotional
-                </span>
-                <span className="chip">
-                  From <b>₹499 / visit</b>
                 </span>
               </div>
               <p className="hero-note">Kashi — City of Light</p>
@@ -94,106 +90,100 @@ export default function TemplesPage() {
             </div>
             <div className="cards">
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/temple-vishwanath.jpg`}
-                  alt="Kashi Vishwanath Temple"
-                />
+                <EnquireButton item="Kashi Vishwanath Temple" className="img-btn" label="Enquire about Kashi Vishwanath Temple">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/temple-vishwanath.jpg`}
+                    alt="Kashi Vishwanath Temple"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <span className="tag">Jyotirlinga</span>
                   <h3>Kashi Vishwanath Temple</h3>
                   <p className="desc">One of the twelve Jyotirlingas, dedicated to Lord Shiva.</p>
-                  <p className="price">
-                    <strong>₹999</strong> <span className="per">per visit</span>
-                  </p>
                   <div className="card-actions">
-                    <EnquireButton item="Kashi Vishwanath Temple (₹999 per visit)" />
+                    <EnquireButton item="Kashi Vishwanath Temple" />
                   </div>
                 </div>
               </article>
 
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/temple-annapurna.jpg`}
-                  alt="Annapurna Temple"
-                />
+                <EnquireButton item="Annapurna Temple" className="img-btn" label="Enquire about Annapurna Temple">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/temple-annapurna.jpg`}
+                    alt="Annapurna Temple"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <span className="tag">Goddess of Nourishment</span>
                   <h3>Annapurna Temple</h3>
                   <p className="desc">Sacred abode of Goddess Annapurna.</p>
-                  <p className="price">
-                    <strong>₹499</strong> <span className="per">per visit</span>
-                  </p>
                   <div className="card-actions">
-                    <EnquireButton item="Annapurna Temple (₹499 per visit)" />
+                    <EnquireButton item="Annapurna Temple" />
                   </div>
                 </div>
               </article>
 
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/temple-sankat-mochan.jpg`}
-                  alt="Sankat Mochan Hanuman Temple"
-                />
+                <EnquireButton item="Sankat Mochan Hanuman Temple" className="img-btn" label="Enquire about Sankat Mochan Hanuman Temple">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/temple-sankat-mochan.jpg`}
+                    alt="Sankat Mochan Hanuman Temple"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <span className="tag">Hanuman Mandir</span>
                   <h3>Sankat Mochan Hanuman Temple</h3>
                   <p className="desc">Believed to remove troubles and grant strength.</p>
-                  <p className="price">
-                    <strong>₹499</strong> <span className="per">per visit</span>
-                  </p>
                   <div className="card-actions">
-                    <EnquireButton item="Sankat Mochan Hanuman Temple (₹499 per visit)" />
+                    <EnquireButton item="Sankat Mochan Hanuman Temple" />
                   </div>
                 </div>
               </article>
 
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/temple-kaalbhairav.jpg`}
-                  alt="Kaal Bhairav Temple"
-                />
+                <EnquireButton item="Kaal Bhairav Temple" className="img-btn" label="Enquire about Kaal Bhairav Temple">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/temple-kaalbhairav.jpg`}
+                    alt="Kaal Bhairav Temple"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <span className="tag">Guardian of Kashi</span>
                   <h3>Kaal Bhairav Temple</h3>
                   <p className="desc">The fierce guardian deity of Kashi.</p>
-                  <p className="price">
-                    <strong>₹499</strong> <span className="per">per visit</span>
-                  </p>
                   <div className="card-actions">
-                    <EnquireButton item="Kaal Bhairav Temple (₹499 per visit)" />
+                    <EnquireButton item="Kaal Bhairav Temple" />
                   </div>
                 </div>
               </article>
 
               <article className="card">
-                <img loading="lazy" src={`${BASE_PATH}/images/temple-durga.jpg`} alt="Durga Temple" />
+                <EnquireButton item="Durga Temple" className="img-btn" label="Enquire about Durga Temple">
+                  <img loading="lazy" src={`${BASE_PATH}/images/temple-durga.jpg`} alt="Durga Temple" />
+                </EnquireButton>
                 <div className="card-body">
                   <span className="tag">Durga Kund</span>
                   <h3>Durga Temple</h3>
                   <p className="desc">A vibrant red temple dedicated to Goddess Durga.</p>
-                  <p className="price">
-                    <strong>₹499</strong> <span className="per">per visit</span>
-                  </p>
                   <div className="card-actions">
-                    <EnquireButton item="Durga Temple (₹499 per visit)" />
+                    <EnquireButton item="Durga Temple" />
                   </div>
                 </div>
               </article>
 
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/temple-tulsi-manas.jpg`}
-                  alt="Tulsi Manas Mandir"
-                />
+                <EnquireButton item="Tulsi Manas Mandir" className="img-btn" label="Enquire about Tulsi Manas Mandir">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/temple-tulsi-manas.jpg`}
+                    alt="Tulsi Manas Mandir"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <span className="tag">Ramayana Heritage</span>
                   <h3>Tulsi Manas Mandir</h3>
                   <p className="desc">Where Tulsidas composed the Ramcharitmanas.</p>
-                  <p className="price">
-                    <strong>₹499</strong> <span className="per">per visit</span>
-                  </p>
                   <div className="card-actions">
-                    <EnquireButton item="Tulsi Manas Mandir (₹499 per visit)" />
+                    <EnquireButton item="Tulsi Manas Mandir" />
                   </div>
                 </div>
               </article>
@@ -213,7 +203,7 @@ export default function TemplesPage() {
         <EnquiryForm kind="temples" items={TEMPLE_ITEMS} />
       </main>
 
-      <Footer brand="Ganga Aarti — Varanasi" small="© Ganga Aarti • ॥ हर हर महादेव ॥" />
+      <Footer />
     </>
   );
 }

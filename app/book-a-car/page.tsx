@@ -8,7 +8,7 @@ import { BASE_PATH } from '../../lib/base-path';
 export const metadata: Metadata = {
   title: 'Book a Car in Varanasi | Book a Car',
   description:
-    'Private cars with a local driver in Varanasi — airport transfers, temple visits and day tours, from ₹1,999 per day onwards. Enquire on WhatsApp or call +91 75189 66187.',
+    'Private cars with a local driver in Varanasi — airport transfers, temple visits and day tours. Enquire on WhatsApp or call +91 75189 66187.',
 };
 
 const CAR_ITEMS = [
@@ -41,11 +41,10 @@ export default function BookACarPage() {
                 </span>
               </h1>
               <p className="lead">
-                Private cars with a local driver, for airport transfers and temple visits —{' '}
-                <strong>from ₹1,999 per day onwards</strong>.
+                Private cars with a local driver, for airport transfers and temple visits.
               </p>
               <div className="hero-actions">
-                <a className="btn" href="#cars">
+                <a className="btn" href="#enquire">
                   Choose Your Car ↓
                 </a>
                 <a
@@ -67,9 +66,6 @@ export default function BookACarPage() {
                 <span className="chip">
                   <b>Clean &amp;</b> Sanitized Cars
                 </span>
-                <span className="chip">
-                  <b>Transparent</b> Pricing
-                </span>
               </div>
             </div>
           </div>
@@ -84,25 +80,23 @@ export default function BookACarPage() {
                 Choose Your <em>Car</em>
               </h2>
               <p>
-                Clean cars, courteous local drivers and fixed, transparent fares for every kind of
-                journey.
+                Clean cars and courteous local drivers for every kind of journey.
               </p>
             </div>
             <div className="cards five">
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/car-hatchback-swift.jpg`}
-                  alt="Hatchback — Swift"
-                />
+                <EnquireButton item="Hatchback — Swift" className="img-btn" label="Enquire about Hatchback — Swift">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/car-hatchback-swift.jpg`}
+                    alt="Hatchback — Swift"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <h3>
                     Hatchback <span className="sub">Swift</span>
                   </h3>
                   <p className="desc">Ideal for couples &amp; quick city travel.</p>
                   <p className="meta">4 + 1 Seats &nbsp;•&nbsp; 1 Bag</p>
-                  <p className="price">
-                    <strong>From ₹1,999/day</strong>
-                  </p>
                   <div className="card-actions">
                     <EnquireButton item="Hatchback — Swift" />
                   </div>
@@ -110,19 +104,18 @@ export default function BookACarPage() {
               </article>
 
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/car-sedan-dzire.jpg`}
-                  alt="Sedan — Swift Dzire"
-                />
+                <EnquireButton item="Sedan — Swift Dzire" className="img-btn" label="Enquire about Sedan — Swift Dzire">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/car-sedan-dzire.jpg`}
+                    alt="Sedan — Swift Dzire"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <h3>
                     Sedan <span className="sub">Swift Dzire</span>
                   </h3>
                   <p className="desc">Perfect for families &amp; airport transfers.</p>
                   <p className="meta">4 + 1 Seats &nbsp;•&nbsp; 2 Bags</p>
-                  <p className="price">
-                    <strong>From ₹1,999/day</strong>
-                  </p>
                   <div className="card-actions">
                     <EnquireButton item="Sedan — Swift Dzire" />
                   </div>
@@ -130,19 +123,18 @@ export default function BookACarPage() {
               </article>
 
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/car-suv-innova.jpg`}
-                  alt="SUV — Innova Crysta"
-                />
+                <EnquireButton item="SUV — Innova Crysta" className="img-btn" label="Enquire about SUV — Innova Crysta">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/car-suv-innova.jpg`}
+                    alt="SUV — Innova Crysta"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <h3>
                     SUV <span className="sub">Innova Crysta</span>
                   </h3>
                   <p className="desc">Spacious comfort for group &amp; long drives.</p>
                   <p className="meta">6 + 1 Seats &nbsp;•&nbsp; 3 Bags</p>
-                  <p className="price">
-                    <strong>From ₹1,999/day</strong>
-                  </p>
                   <div className="card-actions">
                     <EnquireButton item="SUV — Innova Crysta" />
                   </div>
@@ -150,17 +142,16 @@ export default function BookACarPage() {
               </article>
 
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/car-tempo-traveller.jpg`}
-                  alt="Tempo Traveller"
-                />
+                <EnquireButton item="Tempo Traveller" className="img-btn" label="Enquire about Tempo Traveller">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/car-tempo-traveller.jpg`}
+                    alt="Tempo Traveller"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <h3>Tempo Traveller</h3>
                   <p className="desc">Ideal for group tours, yatras &amp; weddings.</p>
                   <p className="meta">12 + 1 Seats &nbsp;•&nbsp; 12 Bags</p>
-                  <p className="price">
-                    <strong>From ₹1,999/day</strong>
-                  </p>
                   <div className="card-actions">
                     <EnquireButton item="Tempo Traveller" />
                   </div>
@@ -168,19 +159,18 @@ export default function BookACarPage() {
               </article>
 
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/car-luxury-sedan.jpg`}
-                  alt="Luxury Sedan — Mercedes-Benz / Audi A6"
-                />
+                <EnquireButton item="Luxury Sedan — Mercedes-Benz / Audi A6" className="img-btn" label="Enquire about Luxury Sedan — Mercedes-Benz / Audi A6">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/car-luxury-sedan.jpg`}
+                    alt="Luxury Sedan — Mercedes-Benz / Audi A6"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <h3>
                     Luxury Sedan <span className="sub">Mercedes-Benz / Audi A6</span>
                   </h3>
                   <p className="desc">For a premium experience.</p>
                   <p className="meta">4 + 1 Seats &nbsp;•&nbsp; 2 Bags</p>
-                  <p className="price">
-                    <strong>From ₹1,999/day</strong>
-                  </p>
                   <div className="card-actions">
                     <EnquireButton item="Luxury Sedan — Mercedes-Benz / Audi A6" />
                   </div>
@@ -188,7 +178,7 @@ export default function BookACarPage() {
               </article>
             </div>
             <p className="section-note">
-              <b>80 km/day</b> — Toll &amp; taxes extra. All cars include a local driver.
+              <b>80 km/day</b> — All cars include a local driver.
             </p>
           </div>
         </section>
@@ -197,10 +187,7 @@ export default function BookACarPage() {
         <EnquiryForm kind="car" items={CAR_ITEMS} />
       </main>
 
-      <Footer
-        brand="Ganga Aarti — Varanasi"
-        small="© Ganga Aarti • Varanasi, Uttar Pradesh"
-      />
+      <Footer />
     </>
   );
 }

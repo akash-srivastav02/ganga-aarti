@@ -50,7 +50,7 @@ export default function GalleryPage() {
         </section>
       </main>
 
-      <Footer brand="Ganga Aarti — Varanasi" small="© Ganga Aarti • Gallery • Ganga Aarti, Varanasi" />
+      <Footer />
     </>
   );
 }

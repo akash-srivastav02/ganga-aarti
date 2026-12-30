@@ -15,7 +15,30 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <a
+          className="float-btn float-wa"
+          href="https://wa.me/917518966187"
+          target="_blank"
+          rel="noopener"
+          aria-label="Chat on WhatsApp"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" />
+            <path d="M8.5 9.5c.6 2.4 2.6 4.4 5 5l1-1.5-2-1-1 .5c-.7-.5-1.3-1.1-1.8-1.8l.5-1-1-2-1.7 1.8z" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+        <a
+          className="float-btn float-call"
+          href="tel:+917518966187"
+          aria-label="Call +91 75189 66187"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.6 3.2c.5-.5 1.3-.5 1.8 0l1.6 1.6c.5.5.5 1.3 0 1.8l-1 1c.8 1.7 2.1 3 3.8 3.8l1-1c.5-.5 1.3-.5 1.8 0l1.6 1.6c.5.5.5 1.3 0 1.8l-1.8 1.8c-.6.6-1.5.8-2.3.5-3.9-1.5-7-4.6-8.5-8.5-.3-.8-.1-1.7.5-2.3l1.5-1.1z" />
+          </svg>
+        </a>
+      </body>
     </html>
   );
 }

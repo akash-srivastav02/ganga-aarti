@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { registerSelectItem } from '../lib/enquiry';
 
-export type EnquiryKind = 'aarti' | 'puja' | 'temples' | 'car' | 'rooms';
+export type EnquiryKind = 'aarti' | 'puja' | 'temples' | 'car' | 'rooms' | 'pinddaan';
 
 interface EnquiryConfig {
   eyebrow: string;
@@ -186,7 +186,7 @@ const CONFIGS: Record<EnquiryKind, EnquiryConfig> = {
       </>
     ),
     intro:
-      'Share your date and route — we will confirm availability, final fare and pickup details on WhatsApp within 12 hours.',
+      'Share your date and route — we will confirm availability and pickup details on WhatsApp within 12 hours.',
     contactLines: [
       <>
         <b>Airport, station &amp; hotel</b> pickup
@@ -245,7 +245,7 @@ const CONFIGS: Record<EnquiryKind, EnquiryConfig> = {
     ],
     darkSection: true,
     formTitle: null,
-    formSub: 'Share your details — we will confirm availability and the best price.',
+    formSub: 'Share your details — we will confirm availability and the best option.',
     itemLabel: 'Room',
     itemPlaceholder: 'Select a room',
     itemRequiredMessage: 'Please choose a room.',
@@ -264,6 +264,47 @@ const CONFIGS: Record<EnquiryKind, EnquiryConfig> = {
     messagePlaceholder:
       'Tell us about your stay — number of guests, arrival time, special request (optional)...',
     layout: 'paired',
+  },
+  pinddaan: {
+    eyebrow: 'Pitru Pooja & Pind Daan',
+    heading: 'Honour your ancestors, seek their blessings.',
+    intro:
+      'Perform the sacred Pind Daan in Gaya, Varanasi and Prayagraj — guided by an experienced Pandit Ji, with Pind offerings, water prayers, mantras and blessings.',
+    contactLines: [
+      <>
+        <b>
+          <a href="tel:8810701731">88107 01731</a>
+        </b>
+        <br />
+        For bookings &amp; enquiries
+      </>,
+      <>
+        <b>Gaya – Varanasi – Prayagraj</b>
+        <br />
+        Performed at holy places
+      </>,
+      CONTACT_LINE,
+    ],
+    closing: '॥ हर हर महादेव ॥',
+    darkSection: false,
+    formTitle: (
+      <>
+        Enquire about <em>Pind Daan</em>
+      </>
+    ),
+    formSub: 'Share your details — we will confirm the pandit, date and arrangements on WhatsApp.',
+    itemLabel: 'Service',
+    itemPlaceholder: 'Select a service',
+    itemRequiredMessage: 'Please choose a service.',
+    greeting: 'Hello, I would like to enquire about Pitru Pooja / Pind Daan.',
+    messageLabel: 'Service',
+    submitLabel: 'Send Enquiry on WhatsApp →',
+    formNote: COMMON_NOTE,
+    namePlaceholder: 'Your full name',
+    phonePlaceholder: '+91',
+    messagePlaceholder:
+      'Name & gotra of the person, preferred date, or any special request (optional)...',
+    layout: 'puja',
   },
 };
 

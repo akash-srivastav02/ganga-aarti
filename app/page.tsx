@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 };
 
 const AARTI_ITEMS = [
-  'Ganga Aarti Front Seat — 2 Members (From ₹2,100)',
-  'Ganga Aarti Front Seat — 5 Members (From ₹4,200)',
-  'Private Boat Booking — Ganga Aarti, 3–4 Members (From ₹3,500)',
+  'Ganga Aarti Front Seat — 2 Members',
+  'Ganga Aarti Front Seat — 5 Members',
+  'Private Boat Booking — Ganga Aarti, 3–4 Members',
 ];
 
 export default function HomePage() {
@@ -46,7 +46,7 @@ export default function HomePage() {
                 the ghat, or your own private boat on the river.
               </p>
               <div className="hero-actions">
-                <a className="btn" href="#packages">
+                <a className="btn" href="#enquire">
                   Book Your Aarti →
                 </a>
                 <a
@@ -141,58 +141,62 @@ export default function HomePage() {
             </div>
             <div className="cards">
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/aarti-gallery-1.jpg`}
-                  alt="Ganga Aarti front seat at Dashashwamedh Ghat"
-                />
+                <EnquireButton item="Ganga Aarti Front Seat — 2 Members" className="img-btn" label="Enquire about Ganga Aarti Front Seat — 2 Members">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/aarti-gallery-1.jpg`}
+                    alt="Ganga Aarti front seat at Dashashwamedh Ghat"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <span className="tag">Most Booked</span>
                   <h3>
                     Ganga Aarti Front Seat <span className="sub">2 Members</span>
                   </h3>
                   <ul className="tick">
-                    <li>Front ghat seating</li>
+                    <li>Front seat in Ganga Puja</li>
+                    <li>Abhishek</li>
+                    <li>Special prasad (Ganga Jal)</li>
                     <li>Close view of the aarti</li>
                     <li>Evening, daily at sunset</li>
                   </ul>
-                  <p className="price">
-                    From <strong>₹2,100</strong> <span className="per">per arrangement</span>
-                  </p>
                   <div className="card-actions">
-                    <EnquireButton item="Ganga Aarti Front Seat — 2 Members (From ₹2,100)" />
+                    <EnquireButton item="Ganga Aarti Front Seat — 2 Members" />
                   </div>
                 </div>
               </article>
 
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/aarti-gallery-2.jpg`}
-                  alt="Priests performing the Ganga Aarti with tiered lamps"
-                />
+                <EnquireButton item="Ganga Aarti Front Seat — 5 Members" className="img-btn" label="Enquire about Ganga Aarti Front Seat — 5 Members">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/aarti-gallery-2.jpg`}
+                    alt="Priests performing the Ganga Aarti with tiered lamps"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <span className="tag">For Families</span>
                   <h3>
                     Ganga Aarti Front Seat <span className="sub">5 Members</span>
                   </h3>
                   <ul className="tick">
-                    <li>Front ghat seating</li>
+                    <li>Front seat in Ganga Puja</li>
+                    <li>Abhishek</li>
+                    <li>Special prasad (Ganga Jal)</li>
                     <li>Ideal for family / group</li>
                     <li>Evening, daily at sunset</li>
                   </ul>
-                  <p className="price">
-                    From <strong>₹4,200</strong> <span className="per">per arrangement</span>
-                  </p>
                   <div className="card-actions">
-                    <EnquireButton item="Ganga Aarti Front Seat — 5 Members (From ₹4,200)" />
+                    <EnquireButton item="Ganga Aarti Front Seat — 5 Members" />
                   </div>
                 </div>
               </article>
 
               <article className="card">
-                <img loading="lazy"
-                  src={`${BASE_PATH}/images/boat-ride.jpg`}
-                  alt="Private boat on the Ganges during the evening aarti"
-                />
+                <EnquireButton item="Private Boat Booking — Ganga Aarti, 3–4 Members" className="img-btn" label="Enquire about Private Boat Booking — Ganga Aarti, 3–4 Members">
+                  <img loading="lazy"
+                    src={`${BASE_PATH}/images/boat-ride.jpg`}
+                    alt="Private boat on the Ganges during the evening aarti"
+                  />
+                </EnquireButton>
                 <div className="card-body">
                   <span className="tag">Private Experience</span>
                   <h3>
@@ -201,18 +205,20 @@ export default function HomePage() {
                   </h3>
                   <ul className="tick">
                     <li>Private boat on the river</li>
+                    <li>Assi to Dashashwamedh route</li>
                     <li>Best aarti view from water</li>
                     <li>Evening, daily at sunset</li>
                   </ul>
-                  <p className="price">
-                    From <strong>₹3,500</strong> <span className="per">per arrangement</span>
-                  </p>
                   <div className="card-actions">
-                    <EnquireButton item="Private Boat Booking — Ganga Aarti, 3–4 Members (From ₹3,500)" />
+                    <EnquireButton item="Private Boat Booking — Ganga Aarti, 3–4 Members" />
                   </div>
                 </div>
               </article>
             </div>
+            <p className="section-note">
+              Also arranged: <b>Kashi Vishwanath Mandir Darshan &amp; Ayodhya Darshan</b> —
+              enquire for details.
+            </p>
           </div>
         </section>
 
@@ -233,7 +239,7 @@ export default function HomePage() {
               <p>A quiet, close view of the flames, chants and reflections — from the water.</p>
               <div className="boat-actions">
                 <EnquireButton
-                  item="Private Boat Booking — Ganga Aarti, 3–4 Members (From ₹3,500)"
+                  item="Private Boat Booking — Ganga Aarti, 3–4 Members"
                   className="btn"
                 >
                   Enquire about a boat →
@@ -319,15 +325,18 @@ export default function HomePage() {
               <span>
                 <a href="tel:+917518966187">+91 75189 66187</a>
                 <br />
+                <a href="tel:8810701731">88107 01731</a>
+                <br />
                 <a href="mailto:booking.gangaaarti@gmail.com">booking.gangaaarti@gmail.com</a>
               </span>
             </div>
-            <div
-              className="detail"
-              style={{ gridColumn: '1 / -1', borderLeft: 'none', textAlign: 'center' }}
-            >
-              <b>Note</b>
-              <span>Ganga Puja package ₹2100, ₹1100 rupaye Ganga Puja rasid ₹1000 swayam shulk.</span>
+            <div className="detail">
+              <b>Contact person</b>
+              <span>
+                Gaurav Pandey, Varanasi, Uttar Pradesh, India
+                <br />
+                Reg. No. UDYAM-UP-75-0105673
+              </span>
             </div>
             <div className="detail">
               <b>No payment online — enquire only</b>
@@ -336,14 +345,64 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* READY TO HELP */}
+        <section className="section">
+          <div className="wrap">
+            <div className="section-head">
+              <div className="ornament">✦</div>
+              <h2>
+                We Are <em>Ready To Help</em>
+              </h2>
+              <p>Need help? Call our hotline, or drop a message on WhatsApp.</p>
+            </div>
+            <div className="help-banners">
+              <img
+                loading="lazy"
+                src={`${BASE_PATH}/images/cta-help-1.png`}
+                alt="Book your Ganga Aarti Puja — be present at the ghat by 5:00 PM, call 88107 01731"
+              />
+              <img
+                loading="lazy"
+                src={`${BASE_PATH}/images/cta-help-2.png`}
+                alt="Abhishek, Maha Mrityunjaya Jaap and all types of pujan in Kashi — contact us for every auspicious occasion"
+              />
+            </div>
+            <div className="help-actions">
+              <a className="btn" href="tel:+917518966187">
+                Call Our Hotline +91 75189 66187
+              </a>
+              <a
+                className="btn-outline"
+                href="https://wa.me/917518966187"
+                target="_blank"
+                rel="noopener"
+              >
+                Chat on WhatsApp
+              </a>
+              <a className="btn-outline" href="#enquire">
+                Enquire →
+              </a>
+            </div>
+            <div className="help-icons">
+              <img
+                loading="lazy"
+                src={`${BASE_PATH}/images/cta-help-3.png`}
+                alt="Sacred kalash for puja"
+              />
+              <img
+                loading="lazy"
+                src={`${BASE_PATH}/images/cta-help-4.png`}
+                alt="Trishul — trident of Lord Shiva"
+              />
+            </div>
+          </div>
+        </section>
+
         {/* ENQUIRY */}
         <EnquiryForm kind="aarti" items={AARTI_ITEMS} />
       </main>
 
-      <Footer
-        brand="Ganga Aarti — Varanasi"
-        small="© Ganga Aarti • Evening Ganga Aarti, Dashashwamedh Ghat, Varanasi"
-      />
+      <Footer />
     </>
   );
 }
