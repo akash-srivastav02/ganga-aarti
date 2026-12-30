@@ -8,7 +8,7 @@ import { BASE_PATH } from '../lib/base-path';
 export const metadata: Metadata = {
   title: 'Evening Ganga Aarti in Varanasi | Ganga Aarti',
   description:
-    'Book the evening Ganga Aarti at Dashashwamedh Ghat, Varanasi — reserved front seats and private boats. Enquire on WhatsApp or call +91 91205 95762.',
+    'Book the evening Ganga Aarti at Dashashwamedh Ghat, Varanasi — reserved front seats and private boats. Enquire on WhatsApp or call +91 75189 66187.',
 };
 
 const AARTI_ITEMS = [
@@ -51,7 +51,7 @@ export default function HomePage() {
                 </a>
                 <a
                   className="btn-outline"
-                  href="https://wa.me/919120595762"
+                  href="https://wa.me/917518966187"
                   target="_blank"
                   rel="noopener"
                 >
@@ -238,8 +238,8 @@ export default function HomePage() {
                 >
                   Enquire about a boat →
                 </EnquireButton>
-                <a className="phone" href="tel:+919120595762">
-                  +91 91205 95762
+                <a className="phone" href="tel:+917518966187">
+                  +91 75189 66187
                 </a>
               </div>
             </div>
@@ -317,8 +317,17 @@ export default function HomePage() {
             <div className="detail">
               <b>Call or WhatsApp</b>
               <span>
-                <a href="tel:+919120595762">+91 91205 95762</a>
+                <a href="tel:+917518966187">+91 75189 66187</a>
+                <br />
+                <a href="mailto:booking.gangaaarti@gmail.com">booking.gangaaarti@gmail.com</a>
               </span>
+            </div>
+            <div
+              className="detail"
+              style={{ gridColumn: '1 / -1', borderLeft: 'none', textAlign: 'center' }}
+            >
+              <b>Note</b>
+              <span>Ganga Puja package ₹2100, ₹1100 rupaye Ganga Puja rasid ₹1000 swayam shulk.</span>
             </div>
             <div className="detail">
               <b>No payment online — enquire only</b>
@@ -333,7 +342,7 @@ export default function HomePage() {
 
       <Footer
         brand="Ganga Aarti — Varanasi"
-        small="© Genoviq Social Vision Trust • Evening Ganga Aarti, Dashashwamedh Ghat, Varanasi"
+        small="© Ganga Aarti • Evening Ganga Aarti, Dashashwamedh Ghat, Varanasi"
       />
     </>
   );

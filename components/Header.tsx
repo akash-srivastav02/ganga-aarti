@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { BASE_PATH } from '../lib/base-path';
 
-export type NavKey = 'aarti' | 'puja' | 'temples' | 'car' | 'rooms';
+export type NavKey = 'aarti' | 'puja' | 'temples' | 'car' | 'rooms' | 'about' | 'gallery';
 
 const NAV: { key: NavKey; href: string; label: string }[] = [
   { key: 'aarti', href: '/', label: 'Ganga Aarti' },
@@ -12,6 +12,8 @@ const NAV: { key: NavKey; href: string; label: string }[] = [
   { key: 'temples', href: '/temples', label: 'Temples' },
   { key: 'car', href: '/book-a-car', label: 'Book a Car' },
   { key: 'rooms', href: '/rooms-suites', label: 'Rooms & Suites' },
+  { key: 'about', href: '/about', label: 'About' },
+  { key: 'gallery', href: '/gallery', label: 'Gallery' },
 ];
 
 export default function Header({ active }: { active: NavKey }) {
@@ -48,8 +50,8 @@ export default function Header({ active }: { active: NavKey }) {
         </div>
       </header>
       <nav className="mobile-bar" aria-label="Quick contact">
-        <a href="tel:+919120595762">Call</a>
-        <a href="https://wa.me/919120595762" target="_blank" rel="noopener">
+        <a href="tel:+917518966187">Call</a>
+        <a href="https://wa.me/917518966187" target="_blank" rel="noopener">
           WhatsApp
         </a>
         <a href="#enquire">Enquire</a>

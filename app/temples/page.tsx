@@ -8,7 +8,7 @@ import { BASE_PATH } from '../../lib/base-path';
 export const metadata: Metadata = {
   title: 'Temples of Varanasi | Temples of Varanasi',
   description:
-    'Visit the sacred temples of Kashi with a local guide — Kashi Vishwanath, Annapurna, Sankat Mochan, Kaal Bhairav, Durga and Tulsi Manas Mandir, from ₹499 per visit onwards. Enquire on WhatsApp or call +91 91205 95762.',
+    'Visit the sacred temples of Kashi with a local guide — Kashi Vishwanath, Annapurna, Sankat Mochan, Kaal Bhairav, Durga and Tulsi Manas Mandir, from ₹499 per visit onwards. Enquire on WhatsApp or call +91 75189 66187.',
 };
 
 const TEMPLE_ITEMS = [
@@ -51,7 +51,7 @@ export default function TemplesPage() {
                 </a>
                 <a
                   className="btn-outline"
-                  href="https://wa.me/919120595762"
+                  href="https://wa.me/917518966187"
                   target="_blank"
                   rel="noopener"
                 >
@@ -213,7 +213,7 @@ export default function TemplesPage() {
         <EnquiryForm kind="temples" items={TEMPLE_ITEMS} />
       </main>
 
-      <Footer brand="Ganga Aarti — Varanasi" small="© Genoviq Social Vision Trust • ॥ हर हर महादेव ॥" />
+      <Footer brand="Ganga Aarti — Varanasi" small="© Ganga Aarti • ॥ हर हर महादेव ॥" />
     </>
   );
 }

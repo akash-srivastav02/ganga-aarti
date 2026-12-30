@@ -8,7 +8,7 @@ import { BASE_PATH } from '../../lib/base-path';
 export const metadata: Metadata = {
   title: 'Rooms & Suites in Varanasi | Rooms & Suites',
   description:
-    'Comfortable stays near the ghats in Varanasi, handpicked by our local team — Standard, Deluxe, Premium rooms and Suites, from ₹2,499 per night onwards. Enquire on WhatsApp or call +91 91205 95762.',
+    'Comfortable stays near the ghats in Varanasi, handpicked by our local team — Standard, Deluxe, Premium rooms and Suites, from ₹2,499 per night onwards. Enquire on WhatsApp or call +91 75189 66187.',
 };
 
 const ROOM_ITEMS = [
@@ -49,7 +49,7 @@ export default function RoomsSuitesPage() {
                 </a>
                 <a
                   className="btn-outline"
-                  href="https://wa.me/919120595762"
+                  href="https://wa.me/917518966187"
                   target="_blank"
                   rel="noopener"
                 >
@@ -190,7 +190,7 @@ export default function RoomsSuitesPage() {
 
       <Footer
         brand="Ganga Aarti — Varanasi"
-        small="© Genoviq Social Vision Trust • Rooms & Suites — Varanasi • Comfort near the ghats, care from our local team."
+        small="© Ganga Aarti • Rooms & Suites — Varanasi • Comfort near the ghats, care from our local team."
       />
     </>
   );

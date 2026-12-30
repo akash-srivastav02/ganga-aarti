@@ -30,12 +30,16 @@ interface EnquiryConfig {
 }
 
 const PHONE_LINK = (
-  <a href="tel:+919120595762">+91 91205 95762</a>
+  <a href="tel:+917518966187">+91 75189 66187</a>
 );
 
-const ADDRESS_LINE = (
+const EMAIL_LINK = (
+  <a href="mailto:booking.gangaaarti@gmail.com">booking.gangaaarti@gmail.com</a>
+);
+
+const CONTACT_LINE = (
   <>
-    {PHONE_LINK} &nbsp;•&nbsp; Mint House, Nadesar, Varanasi
+    {PHONE_LINK} &nbsp;•&nbsp; {EMAIL_LINK}
   </>
 );
 
@@ -60,9 +64,9 @@ const CONFIGS: Record<EnquiryKind, EnquiryConfig> = {
         Call or WhatsApp, 7 am – 6 pm
       </>,
       <>
-        <b>Mint House, Nadesar, Varanasi</b>
+        {EMAIL_LINK}
         <br />
-        Uttar Pradesh, India
+        Email us for bookings
       </>,
       <>
         <b>Evening Aarti</b>
@@ -107,7 +111,7 @@ const CONFIGS: Record<EnquiryKind, EnquiryConfig> = {
         <br />
         Kashi team available throughout
       </>,
-      ADDRESS_LINE,
+      CONTACT_LINE,
     ],
     closing: '॥ हर हर महादेव ॥',
     darkSection: false,
@@ -151,7 +155,7 @@ const CONFIGS: Record<EnquiryKind, EnquiryConfig> = {
       <>
         <b>Respectful, personal</b> and hassle-free
       </>,
-      ADDRESS_LINE,
+      CONTACT_LINE,
     ],
     closing: '॥ हर हर महादेव ॥',
     darkSection: false,
@@ -193,7 +197,7 @@ const CONFIGS: Record<EnquiryKind, EnquiryConfig> = {
       <>
         <b>Experienced local drivers</b> who know every ghat &amp; lane
       </>,
-      ADDRESS_LINE,
+      CONTACT_LINE,
     ],
     darkSection: true,
     formTitle: null,
@@ -322,7 +326,7 @@ export default function EnquiryForm({ kind, items }: { kind: EnquiryKind; items:
     ];
     if (kind === 'aarti') lines.push(`Number of members: ${members}`);
     if (message) lines.push(`Message: ${message}`);
-    const url = `https://wa.me/919120595762?text=${encodeURIComponent(lines.join('\n'))}`;
+    const url = `https://wa.me/917518966187?text=${encodeURIComponent(lines.join('\n'))}`;
     window.open(url, '_blank');
   };
 
@@ -448,14 +452,14 @@ export default function EnquiryForm({ kind, items }: { kind: EnquiryKind; items:
               <div className="form-alt">
                 <a
                   className="btn-outline"
-                  href="https://wa.me/919120595762"
+                  href="https://wa.me/917518966187"
                   target="_blank"
                   rel="noopener"
                 >
                   Chat on WhatsApp
                 </a>
-                <a className="btn-outline" href="tel:+919120595762">
-                  Call +91 91205 95762
+                <a className="btn-outline" href="tel:+917518966187">
+                  Call +91 75189 66187
                 </a>
               </div>
             </div>

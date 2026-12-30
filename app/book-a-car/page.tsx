@@ -8,7 +8,7 @@ import { BASE_PATH } from '../../lib/base-path';
 export const metadata: Metadata = {
   title: 'Book a Car in Varanasi | Book a Car',
   description:
-    'Private cars with a local driver in Varanasi — airport transfers, temple visits and day tours, from ₹1,999 per day onwards. Enquire on WhatsApp or call +91 91205 95762.',
+    'Private cars with a local driver in Varanasi — airport transfers, temple visits and day tours, from ₹1,999 per day onwards. Enquire on WhatsApp or call +91 75189 66187.',
 };
 
 const CAR_ITEMS = [
@@ -50,7 +50,7 @@ export default function BookACarPage() {
                 </a>
                 <a
                   className="btn-outline"
-                  href="https://wa.me/919120595762"
+                  href="https://wa.me/917518966187"
                   target="_blank"
                   rel="noopener"
                 >
@@ -199,7 +199,7 @@ export default function BookACarPage() {
 
       <Footer
         brand="Ganga Aarti — Varanasi"
-        small="© Genoviq Social Vision Trust • Varanasi, Uttar Pradesh"
+        small="© Ganga Aarti • Varanasi, Uttar Pradesh"
       />
     </>
   );

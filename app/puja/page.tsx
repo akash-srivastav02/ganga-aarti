@@ -8,7 +8,7 @@ import { BASE_PATH } from '../../lib/base-path';
 export const metadata: Metadata = {
   title: 'Sacred Pujas in Kashi | Puja in Kashi',
   description:
-    'Book a puja in Varanasi with a trusted local priest — Rudrabhishek, Mangala Aarti, Maha Mrityunjaya Jaap and more, from ₹1,100 onwards. Enquire on WhatsApp or call +91 91205 95762.',
+    'Book a puja in Varanasi with a trusted local priest — Rudrabhishek, Mangala Aarti, Maha Mrityunjaya Jaap and more, from ₹1,100 onwards. Enquire on WhatsApp or call +91 75189 66187.',
 };
 
 const PUJA_ITEMS = [
@@ -50,7 +50,7 @@ export default function PujaPage() {
                 </a>
                 <a
                   className="btn-outline"
-                  href="https://wa.me/919120595762"
+                  href="https://wa.me/917518966187"
                   target="_blank"
                   rel="noopener"
                 >
@@ -212,7 +212,7 @@ export default function PujaPage() {
 
       <Footer
         brand="Ganga Aarti — Varanasi"
-        small="© Genoviq Social Vision Trust • Sacred Pujas • Trusted Priests • Kashi Team Support"
+        small="© Ganga Aarti • Sacred Pujas • Trusted Priests • Kashi Team Support"
       />
     </>
   );
