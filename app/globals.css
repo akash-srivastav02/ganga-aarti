@@ -480,7 +480,7 @@ a:hover { color: var(--saffron); }
 .help-banners { display: grid; gap: 18px; }
 .help-banners img { width: 100%; border: 1px solid var(--gold-line); border-radius: 12px; }
 .help-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
-.help-icons { display: flex; gap: 28px; justify-content: center; margin-top: 26px; }
+.help-icons { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
 .help-icons img { height: 120px; width: auto; }
 
 /* ---------- footer (site design: deep maroon + gold, matches the header) ---------- */
@@ -604,10 +604,12 @@ a:hover { color: var(--saffron); }
 .field input, .field select, .field textarea { font-size: 16px; min-height: 46px; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .mobile-bar { display: none; }
+
+/* hamburger toggle (phones only — hidden on desktop) */
+.nav-toggle { display: none; }
 @media (max-width: 1100px) {
   .site-header .wrap { flex-wrap: wrap; gap: 4px 16px; }
   .main-nav { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .cards.five { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 600px) {
   .wrap { padding: 0 16px; }
@@ -623,7 +625,27 @@ a:hover { color: var(--saffron); }
   .split .mini-list { grid-template-columns: 1fr; }
   body { padding-bottom: 60px; }
   .mobile-bar { display: grid; grid-template-columns: repeat(3, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--maroon-darkest); border-top: 1px solid var(--gold-line); padding-bottom: env(safe-area-inset-bottom, 0px); }
-  .mobile-bar a { min-height: 56px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--cream); }
+  .mobile-bar a { min-height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-weight: 700; font-size: 12px; letter-spacing: .5px; color: var(--cream); border-left: 1px solid rgba(217, 164, 65, 0.25); }
+  .mobile-bar a:first-child { border-left: none; }
+  .mobile-bar a svg { width: 22px; height: 22px; color: var(--gold); }
   .mobile-bar a:last-child { background: var(--saffron); color: #2a0a00; }
+  .mobile-bar a:last-child svg { color: #2a0a00; }
+  /* hamburger menu (phones only) — replaces the scrolling nav strip */
+  .nav-toggle { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 0; background: transparent; border: 1.5px solid var(--gold); border-radius: 10px; cursor: pointer; flex: none; }
+  .nav-toggle span { display: block; width: 20px; height: 2px; background: var(--gold); border-radius: 2px; transition: transform 0.2s ease, opacity 0.2s ease; }
+  .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .main-nav { display: none; }
+  .main-nav.open { display: flex; position: absolute; top: 100%; left: 0; right: 0; width: auto; flex-direction: column; flex-wrap: wrap; overflow: visible; order: 0; background: var(--maroon-deep); border-top: 1px solid var(--gold-line); border-bottom: 2px solid rgba(217, 164, 65, 0.35); padding: 6px 16px 10px; z-index: 30; }
+  .main-nav.open a { padding: 12px 8px; border-bottom: 1px solid rgba(217, 164, 65, 0.18); font-size: 16px; }
+  .main-nav.open a:last-child { border-bottom: none; }
+  .main-nav.open a.active { border-bottom: 2px solid var(--saffron); }
+  /* phones: stack the boat-band actions so the button and phone number never crowd */
+  .boat-band .boat-actions { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .boat-band .boat-actions .btn { width: 100%; max-width: 340px; text-align: center; }
+  /* phones: full-width help buttons so none sits tight against the edge */
+  .help-actions { flex-direction: column; }
+  .help-actions .btn, .help-actions .btn-outline { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
