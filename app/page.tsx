@@ -338,11 +338,11 @@ export default function HomePage() {
                 Reg. No. UDYAM-UP-75-0105673
               </span>
             </div>
-            <div className="detail">
-              <b>No payment online — enquire only</b>
-              <span>We confirm your booking on call</span>
-            </div>
           </div>
+          <p className="details-note">
+            <b>No payment online — enquire only</b>
+            <span>We confirm your booking on call</span>
+          </p>
         </section>
 
         {/* READY TO HELP */}
