@@ -153,20 +153,13 @@ export default function Footer() {
           <p className="foot-copy">
             COPYRIGHT © GANGA AARTI - <span className="foot-year">2023</span>
           </p>
-          <div className="foot-logo-panel">
-            <span>GangaAarti</span>
-          </div>
-          <div className="foot-right">
-            <span className="counter" aria-label="Visitor count 10017">
-              <span>1</span>
-              <span>0</span>
-              <span>0</span>
-              <span>1</span>
-              <span>7</span>
-            </span>
+          <div className="foot-centre">
+            <div className="foot-logo-panel">
+              <span>GangaAarti</span>
+            </div>
+            <p className="foot-note">✦ &nbsp;No payment online — enquire only</p>
           </div>
         </div>
-        <p className="foot-note">✦ &nbsp;No payment online — enquire only</p>
       </div>
     </footer>
   );
