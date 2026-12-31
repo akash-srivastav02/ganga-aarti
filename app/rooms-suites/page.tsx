@@ -28,7 +28,7 @@ export default function RoomsSuitesPage() {
         <section className="hero">
           <img
             className="hero-photo"
-            src={`${BASE_PATH}/images/rooms-hero.jpg`}
+            src={`${BASE_PATH}/images/rooms-hero.jpg`} width={1800} height={900}
             alt="Hotel bedroom with a carved wooden headboard, draped canopy and warm lighting"
           />
           <div className="hero-inner">
@@ -43,8 +43,8 @@ export default function RoomsSuitesPage() {
                 Comfortable stays near the ghats, handpicked by our local team.
               </p>
               <div className="hero-actions">
-                <a className="btn" href="#enquire">
-                  Choose Your Stay ↓
+                <a className="btn" href="#rooms">
+                  Choose Your Stay →
                 </a>
                 <a
                   className="btn-outline"
@@ -58,9 +58,6 @@ export default function RoomsSuitesPage() {
               <div className="chips">
                 <span className="chip">
                   <b>Sanitised &amp;</b> Safe Stays
-                </span>
-                <span className="chip">
-                  <b>24x7</b> Local Support
                 </span>
                 <span className="chip">
                   <b>Close to Kashi</b> Vishwanath &amp; Ghats
@@ -83,11 +80,14 @@ export default function RoomsSuitesPage() {
                 Ganges.
               </p>
             </div>
+            <p className="section-note">
+              All rooms include high-speed Wi-Fi.
+            </p>
             <div className="cards four">
               <article className="card">
                 <EnquireButton item="Standard Room" className="img-btn" label="Enquire about Standard Room">
                   <img loading="lazy"
-                    src={`${BASE_PATH}/images/room-standard.jpg`}
+                    src={`${BASE_PATH}/images/room-standard.jpg`} width={1200} height={800}
                     alt="Standard Room — City View"
                   />
                 </EnquireButton>
@@ -97,12 +97,13 @@ export default function RoomsSuitesPage() {
                   </h3>
                   <p className="meta">2 Guests &nbsp;•&nbsp; 260 sq.ft</p>
                   <ul className="tick">
-                    <li>High-Speed Wi-Fi</li>
                     <li>Air Conditioning</li>
                     <li>Tea / Coffee Maker</li>
                   </ul>
                   <div className="card-actions">
-                    <EnquireButton item="Standard Room" />
+                    <EnquireButton item="Standard Room">
+                      Ask about this room →
+                    </EnquireButton>
                   </div>
                 </div>
               </article>
@@ -110,7 +111,7 @@ export default function RoomsSuitesPage() {
               <article className="card">
                 <EnquireButton item="Deluxe Room" className="img-btn" label="Enquire about Deluxe Room">
                   <img loading="lazy"
-                    src={`${BASE_PATH}/images/room-deluxe.jpg`}
+                    src={`${BASE_PATH}/images/room-deluxe.jpg`} width={1200} height={800}
                     alt="Deluxe Room — River View"
                   />
                 </EnquireButton>
@@ -120,12 +121,13 @@ export default function RoomsSuitesPage() {
                   </h3>
                   <p className="meta">2 Guests &nbsp;•&nbsp; 320 sq.ft</p>
                   <ul className="tick">
-                    <li>High-Speed Wi-Fi</li>
                     <li>Partial Ganga View</li>
                     <li>Complimentary Breakfast</li>
                   </ul>
                   <div className="card-actions">
-                    <EnquireButton item="Deluxe Room" />
+                    <EnquireButton item="Deluxe Room">
+                      Ask about this room →
+                    </EnquireButton>
                   </div>
                 </div>
               </article>
@@ -133,7 +135,7 @@ export default function RoomsSuitesPage() {
               <article className="card">
                 <EnquireButton item="Premium Room" className="img-btn" label="Enquire about Premium Room">
                   <img loading="lazy"
-                    src={`${BASE_PATH}/images/room-premium.jpg`}
+                    src={`${BASE_PATH}/images/room-premium.jpg`} width={1200} height={800}
                     alt="Premium Room — Ganga View, Balcony"
                   />
                 </EnquireButton>
@@ -143,12 +145,13 @@ export default function RoomsSuitesPage() {
                   </h3>
                   <p className="meta">2 Guests &nbsp;•&nbsp; 420 sq.ft</p>
                   <ul className="tick">
-                    <li>High-Speed Wi-Fi</li>
                     <li>Full Ganga View</li>
                     <li>Premium Bath Amenities</li>
                   </ul>
                   <div className="card-actions">
-                    <EnquireButton item="Premium Room" />
+                    <EnquireButton item="Premium Room">
+                      Ask about this room →
+                    </EnquireButton>
                   </div>
                 </div>
               </article>
@@ -156,7 +159,7 @@ export default function RoomsSuitesPage() {
               <article className="card">
                 <EnquireButton item="Suite" className="img-btn" label="Enquire about Suite">
                   <img loading="lazy"
-                    src={`${BASE_PATH}/images/room-suite.jpg`}
+                    src={`${BASE_PATH}/images/room-suite.jpg`} width={1200} height={800}
                     alt="Suite — Private Sitting Area"
                   />
                 </EnquireButton>
@@ -166,16 +169,43 @@ export default function RoomsSuitesPage() {
                   </h3>
                   <p className="meta">3 Guests &nbsp;•&nbsp; 650 sq.ft</p>
                   <ul className="tick">
-                    <li>High-Speed Wi-Fi</li>
                     <li>Separate Living Area</li>
                     <li>Panoramic River View</li>
                   </ul>
                   <div className="card-actions">
-                    <EnquireButton item="Suite" />
+                    <EnquireButton item="Suite">
+                      Ask about this room →
+                    </EnquireButton>
                   </div>
                 </div>
               </article>
             </div>
+          </div>
+        </section>
+
+        {/* WHAT YOUR STAY INCLUDES */}
+        <section className="section">
+          <div className="wrap">
+            <div className="section-head">
+              <div className="ornament">✦</div>
+              <h2>
+                What Your Stay <em>Includes</em>
+              </h2>
+              <p>
+                Handpicked by our local team, near the ghats and close to Kashi Vishwanath.
+                Every room includes high-speed Wi-Fi.
+              </p>
+            </div>
+            <ul className="includes-list">
+              <li>Air Conditioning</li>
+              <li>Tea / Coffee Maker</li>
+              <li>Partial Ganga View</li>
+              <li>Complimentary Breakfast</li>
+              <li>Full Ganga View</li>
+              <li>Premium Bath Amenities</li>
+              <li>Separate Living Area</li>
+              <li>Panoramic River View</li>
+            </ul>
           </div>
         </section>
 

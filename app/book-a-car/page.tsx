@@ -26,10 +26,10 @@ export default function BookACarPage() {
 
       <main>
         {/* HERO */}
-        <section className="hero">
+        <section className="hero hero-cars">
           <img
             className="hero-photo"
-            src={`${BASE_PATH}/images/cars-hero.jpg`}
+            src={`${BASE_PATH}/images/cars-hero.jpg`} width={1800} height={900}
             alt="White sedan driving on the road along the Varanasi ghats"
           />
           <div className="hero-inner">
@@ -44,8 +44,8 @@ export default function BookACarPage() {
                 Private cars with a local driver, for airport transfers and temple visits.
               </p>
               <div className="hero-actions">
-                <a className="btn" href="#enquire">
-                  Choose Your Car ↓
+                <a className="btn" href="#cars">
+                  Choose Your Car →
                 </a>
                 <a
                   className="btn-outline"
@@ -87,7 +87,7 @@ export default function BookACarPage() {
               <article className="card">
                 <EnquireButton item="Hatchback — Swift" className="img-btn" label="Enquire about Hatchback — Swift">
                   <img loading="lazy"
-                    src={`${BASE_PATH}/images/car-hatchback-swift.jpg`}
+                    src={`${BASE_PATH}/images/car-hatchback-swift.jpg`} width={1200} height={800}
                     alt="Hatchback — Swift"
                   />
                 </EnquireButton>
@@ -98,7 +98,9 @@ export default function BookACarPage() {
                   <p className="desc">Ideal for couples &amp; quick city travel.</p>
                   <p className="meta">4 + 1 Seats &nbsp;•&nbsp; 1 Bag</p>
                   <div className="card-actions">
-                    <EnquireButton item="Hatchback — Swift" />
+                    <EnquireButton item="Hatchback — Swift">
+                      Ask about this car →
+                    </EnquireButton>
                   </div>
                 </div>
               </article>
@@ -106,7 +108,7 @@ export default function BookACarPage() {
               <article className="card">
                 <EnquireButton item="Sedan — Swift Dzire" className="img-btn" label="Enquire about Sedan — Swift Dzire">
                   <img loading="lazy"
-                    src={`${BASE_PATH}/images/car-sedan-dzire.jpg`}
+                    src={`${BASE_PATH}/images/car-sedan-dzire.jpg`} width={1200} height={800}
                     alt="Sedan — Swift Dzire"
                   />
                 </EnquireButton>
@@ -117,7 +119,9 @@ export default function BookACarPage() {
                   <p className="desc">Perfect for families &amp; airport transfers.</p>
                   <p className="meta">4 + 1 Seats &nbsp;•&nbsp; 2 Bags</p>
                   <div className="card-actions">
-                    <EnquireButton item="Sedan — Swift Dzire" />
+                    <EnquireButton item="Sedan — Swift Dzire">
+                      Ask about this car →
+                    </EnquireButton>
                   </div>
                 </div>
               </article>
@@ -125,7 +129,7 @@ export default function BookACarPage() {
               <article className="card">
                 <EnquireButton item="SUV — Innova Crysta" className="img-btn" label="Enquire about SUV — Innova Crysta">
                   <img loading="lazy"
-                    src={`${BASE_PATH}/images/car-suv-innova.jpg`}
+                    src={`${BASE_PATH}/images/car-suv-innova.jpg`} width={1200} height={800}
                     alt="SUV — Innova Crysta"
                   />
                 </EnquireButton>
@@ -136,7 +140,9 @@ export default function BookACarPage() {
                   <p className="desc">Spacious comfort for group &amp; long drives.</p>
                   <p className="meta">6 + 1 Seats &nbsp;•&nbsp; 3 Bags</p>
                   <div className="card-actions">
-                    <EnquireButton item="SUV — Innova Crysta" />
+                    <EnquireButton item="SUV — Innova Crysta">
+                      Ask about this car →
+                    </EnquireButton>
                   </div>
                 </div>
               </article>
@@ -144,7 +150,7 @@ export default function BookACarPage() {
               <article className="card">
                 <EnquireButton item="Tempo Traveller" className="img-btn" label="Enquire about Tempo Traveller">
                   <img loading="lazy"
-                    src={`${BASE_PATH}/images/car-tempo-traveller.jpg`}
+                    src={`${BASE_PATH}/images/car-tempo-traveller.jpg`} width={1200} height={519}
                     alt="Tempo Traveller"
                   />
                 </EnquireButton>
@@ -153,7 +159,9 @@ export default function BookACarPage() {
                   <p className="desc">Ideal for group tours, yatras &amp; weddings.</p>
                   <p className="meta">12 + 1 Seats &nbsp;•&nbsp; 12 Bags</p>
                   <div className="card-actions">
-                    <EnquireButton item="Tempo Traveller" />
+                    <EnquireButton item="Tempo Traveller">
+                      Ask about this car →
+                    </EnquireButton>
                   </div>
                 </div>
               </article>
@@ -161,7 +169,7 @@ export default function BookACarPage() {
               <article className="card">
                 <EnquireButton item="Luxury Sedan — Mercedes-Benz / Audi A6" className="img-btn" label="Enquire about Luxury Sedan — Mercedes-Benz / Audi A6">
                   <img loading="lazy"
-                    src={`${BASE_PATH}/images/car-luxury-sedan.jpg`}
+                    src={`${BASE_PATH}/images/car-luxury-sedan.jpg`} width={1200} height={800}
                     alt="Luxury Sedan — Mercedes-Benz / Audi A6"
                   />
                 </EnquireButton>
@@ -172,7 +180,9 @@ export default function BookACarPage() {
                   <p className="desc">For a premium experience.</p>
                   <p className="meta">4 + 1 Seats &nbsp;•&nbsp; 2 Bags</p>
                   <div className="card-actions">
-                    <EnquireButton item="Luxury Sedan — Mercedes-Benz / Audi A6" />
+                    <EnquireButton item="Luxury Sedan — Mercedes-Benz / Audi A6">
+                      Ask about this car →
+                    </EnquireButton>
                   </div>
                 </div>
               </article>
@@ -180,6 +190,41 @@ export default function BookACarPage() {
             <p className="section-note">
               <b>80 km/day</b> — All cars include a local driver.
             </p>
+          </div>
+        </section>
+
+        {/* COMPARE THE CARS */}
+        <section className="section">
+          <div className="wrap">
+            <div className="section-head">
+              <div className="ornament">✦</div>
+              <h2>
+                Compare the <em>Cars</em>
+              </h2>
+              <p>Seats, bags and best use, at a glance.</p>
+            </div>
+            <ul className="distinct-list">
+              <li>
+                <b>Hatchback — Swift</b> — 4 + 1 seats • 1 bag • Ideal for couples &amp; quick
+                city travel
+              </li>
+              <li>
+                <b>Sedan — Swift Dzire</b> — 4 + 1 seats • 2 bags • Perfect for families &amp;
+                airport transfers
+              </li>
+              <li>
+                <b>SUV — Innova Crysta</b> — 6 + 1 seats • 3 bags • Spacious comfort for group
+                &amp; long drives
+              </li>
+              <li>
+                <b>Tempo Traveller</b> — 12 + 1 seats • 12 bags • Ideal for group tours, yatras
+                &amp; weddings
+              </li>
+              <li>
+                <b>Luxury Sedan — Mercedes-Benz / Audi A6</b> — 4 + 1 seats • 2 bags • For a
+                premium experience
+              </li>
+            </ul>
           </div>
         </section>
 

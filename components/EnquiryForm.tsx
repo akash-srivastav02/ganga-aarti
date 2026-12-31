@@ -24,8 +24,8 @@ interface EnquiryConfig {
   formNote: ReactNode;
   namePlaceholder: string;
   phonePlaceholder: string;
-  messagePlaceholder: string;
-  layout: 'aarti' | 'puja' | 'paired';
+  messageHint: string;
+  layout: 'aarti' | 'puja' | 'paired' | 'rooms';
   membersOptions?: string[];
 }
 
@@ -45,7 +45,7 @@ const CONTACT_LINE = (
 
 const COMMON_NOTE = (
   <>
-    No online payment. Enquiry only — confirmation on call / WhatsApp.
+    Enquiry only — confirmation on call / WhatsApp.
     <br />
     We usually reply within 12 hours.
   </>
@@ -86,7 +86,7 @@ const CONFIGS: Record<EnquiryKind, EnquiryConfig> = {
     formNote: COMMON_NOTE,
     namePlaceholder: 'Your full name',
     phonePlaceholder: 'Your mobile number',
-    messagePlaceholder: 'Tell us about your plan — seating, boat, special request...',
+    messageHint: 'Seating, boat, or any special request.',
     layout: 'aarti',
     membersOptions: ['2 Members', '3–4 Members', '5 Members'],
   },
@@ -130,8 +130,7 @@ const CONFIGS: Record<EnquiryKind, EnquiryConfig> = {
     formNote: COMMON_NOTE,
     namePlaceholder: 'Your full name',
     phonePlaceholder: '+91',
-    messagePlaceholder:
-      'Tell us about your sankalp, number of devotees, or any special request (optional)...',
+    messageHint: 'Your sankalp, number of devotees, or any special request.',
     layout: 'puja',
   },
   temples: {
@@ -174,7 +173,7 @@ const CONFIGS: Record<EnquiryKind, EnquiryConfig> = {
     formNote: COMMON_NOTE,
     namePlaceholder: 'Your full name',
     phonePlaceholder: 'e.g. 98765 43210',
-    messagePlaceholder: 'Tell us your group size, preferred time, or any special request...',
+    messageHint: 'Your group size, preferred time, or any special request.',
     layout: 'paired',
   },
   car: {
@@ -217,7 +216,7 @@ const CONFIGS: Record<EnquiryKind, EnquiryConfig> = {
     ),
     namePlaceholder: 'Your name',
     phonePlaceholder: '+91',
-    messagePlaceholder: 'e.g. Airport pickup on 12 May, 2 passengers, Sarnath visit...',
+    messageHint: 'Pickup point, date, passengers, or route.',
     layout: 'paired',
   },
   rooms: {
@@ -252,18 +251,11 @@ const CONFIGS: Record<EnquiryKind, EnquiryConfig> = {
     greeting: 'Hello, I would like to enquire about a room.',
     messageLabel: 'Room',
     submitLabel: 'Send Enquiry on WhatsApp',
-    formNote: (
-      <>
-        No online payment. Enquiry only — confirmation on call / WhatsApp.
-        <br />
-        We usually reply within 12 hours. 24x7 local support in Varanasi.
-      </>
-    ),
+    formNote: COMMON_NOTE,
     namePlaceholder: 'Your full name',
     phonePlaceholder: 'Your phone number',
-    messagePlaceholder:
-      'Tell us about your stay — number of guests, arrival time, special request (optional)...',
-    layout: 'paired',
+    messageHint: 'Number of guests, arrival time, or any special request.',
+    layout: 'rooms',
   },
   pinddaan: {
     eyebrow: 'Pitru Pooja & Pind Daan',
@@ -273,7 +265,7 @@ const CONFIGS: Record<EnquiryKind, EnquiryConfig> = {
     contactLines: [
       <>
         <b>
-          <a href="tel:8810701731">88107 01731</a>
+          <a href="tel:+918810701731">+91 88107 01731</a>
         </b>
         <br />
         For bookings &amp; enquiries
@@ -302,60 +294,144 @@ const CONFIGS: Record<EnquiryKind, EnquiryConfig> = {
     formNote: COMMON_NOTE,
     namePlaceholder: 'Your full name',
     phonePlaceholder: '+91',
-    messagePlaceholder:
-      'Name & gotra of the person, preferred date, or any special request (optional)...',
+    messageHint: 'Name and gotra of the person, preferred date, or any special request.',
     layout: 'puja',
   },
+};
+
+const ALL_MEMBERS = ['2 Members', '3–4 Members', '5 Members'];
+const MEMBERS_COUNT: Record<string, number> = {
+  '2 Members': 2,
+  '3–4 Members': 4,
+  '5 Members': 5,
+};
+
+/** Maximum members an item allows, from its name ("… — 2 Members", "… 3–4 Members", "… 5 Members"). */
+function maxMembersForItem(item: string): number | null {
+  const m = item.match(/(3–4|2|5) Members/);
+  if (!m) return null;
+  return m[1] === '3–4' ? 4 : Number(m[1]);
+}
+
+/** Reject junk numbers: too short/long, all one digit, or an Indian mobile not starting 6–9. */
+function phoneError(phone: string): string | null {
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length < 10 || digits.length > 15)
+    return 'Please enter a valid phone / WhatsApp number (10–15 digits).';
+  if (/^(\d)\1+$/.test(digits)) return 'Please enter a real phone / WhatsApp number.';
+  if (digits.length === 10 && !/^[6-9]/.test(digits))
+    return 'Please enter a valid Indian mobile number (starting 6–9), or a full international number with country code.';
+  if (digits.length === 12 && digits.startsWith('91') && !/^[6-9]/.test(digits.slice(2)))
+    return 'Please enter a valid Indian mobile number (starting 6–9), or a full international number with country code.';
+  return null;
+}
+
+const getVal = (id: string): string =>
+  (document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null)?.value.trim() ?? '';
+const getNum = (id: string): number => {
+  const v = getVal(id);
+  const n = Number(v);
+  return Number.isFinite(n) ? n : 0;
 };
 
 export default function EnquiryForm({ kind, items }: { kind: EnquiryKind; items: string[] }) {
   const config = CONFIGS[kind];
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [sent, setSent] = useState<{ url: string } | null>(null);
+  const [memberOptions, setMemberOptions] = useState<string[]>(ALL_MEMBERS);
+
+  /** Keep the members dropdown inside the selected package's limit. */
+  const syncMembers = (itemValue: string) => {
+    const max = maxMembersForItem(itemValue);
+    if (max === null) return;
+    const allowed = ALL_MEMBERS.filter((o) => MEMBERS_COUNT[o] <= max);
+    setMemberOptions(allowed);
+    const sel = document.getElementById('members') as HTMLSelectElement | null;
+    if (!sel) return;
+    const match = itemValue.match(/(3–4|2|5) Members/);
+    if (match && allowed.includes(`${match[1]} Members`)) sel.value = `${match[1]} Members`;
+    else if (!allowed.includes(sel.value)) sel.value = allowed[allowed.length - 1];
+  };
 
   useEffect(() => {
     const date = document.getElementById('date') as HTMLInputElement | null;
     const now = new Date();
     if (date)
       date.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    const checkin = document.getElementById('checkin') as HTMLInputElement | null;
+    if (checkin)
+      checkin.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     return registerSelectItem((value: string) => {
       const sel = document.getElementById('item') as HTMLSelectElement | null;
       if (sel) sel.value = value;
-      const members = document.getElementById('members') as HTMLSelectElement | null;
-      const match = value.match(/(3–4|2|5) Members/);
-      if (members && match) members.value = `${match[1]} Members`;
-      document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth' });
+      syncMembers(value);
+      // Scroll to the form card itself, so the selected item field is visible (not just the section).
+      document.querySelector('.form-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       window.setTimeout(() => {
         document.getElementById('name')?.focus({ preventScroll: true });
       }, 700);
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const item = (document.getElementById('item') as HTMLSelectElement | null)?.value ?? '';
-    const name = (document.getElementById('name') as HTMLInputElement | null)?.value.trim() ?? '';
-    const phone = (document.getElementById('phone') as HTMLInputElement | null)?.value.trim() ?? '';
-    const date = (document.getElementById('date') as HTMLInputElement | null)?.value ?? '';
-    const members =
-      (document.getElementById('members') as HTMLSelectElement | null)?.value ?? '';
-    const message =
-      (document.getElementById('message') as HTMLTextAreaElement | null)?.value.trim() ?? '';
-    const digits = phone.replace(/\D/g, '');
+    const item = getVal('item');
+    const name = getVal('name');
+    const phone = getVal('phone');
+    const date = getVal('date');
+    const members = getVal('members');
+    const message = getVal('message');
     const today = new Date();
     const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(
       today.getDate(),
     ).padStart(2, '0')}`;
-    let msg = '';
-    if (!item) msg = config.itemRequiredMessage;
-    else if (!name) msg = 'Please enter your name.';
-    else if (digits.length < 10 || digits.length > 15)
-      msg = 'Please enter a valid phone / WhatsApp number (10–15 digits).';
-    else if (!date) msg = 'Please choose your preferred date.';
-    else if (date < todayStr) msg = 'Please choose today or a future date.';
-    if (msg) {
-      setError(msg);
+
+    const errs: Record<string, string> = {};
+    const first: string[] = [];
+    const add = (id: string, msg: string) => {
+      errs[id] = msg;
+      first.push(id);
+    };
+    if (!item) add('item', config.itemRequiredMessage);
+    if (!name) add('name', 'Please enter your name.');
+    const perr = phoneError(phone);
+    if (perr) add('phone', perr);
+    if (kind === 'rooms') {
+      const checkin = getVal('checkin');
+      const checkout = getVal('checkout');
+      const guests = getNum('guests');
+      if (!checkin) add('checkin', 'Please choose your check-in date.');
+      else if (checkin < todayStr) add('checkin', 'Please choose today or a future date.');
+      if (!checkout) add('checkout', 'Please choose your check-out date.');
+      else if (checkin && checkout <= checkin) add('checkout', 'Check-out must be after check-in.');
+      if (!guests || guests < 1) add('guests', 'Please tell us how many guests.');
+    } else {
+      if (!date) add('date', 'Please choose your preferred date.');
+      else if (date < todayStr) add('date', 'Please choose today or a future date.');
+    }
+    if (kind === 'aarti') {
+      const max = maxMembersForItem(item);
+      if (max !== null && members && MEMBERS_COUNT[members] > max)
+        add('members', `This package is for up to ${max} members.`);
+    }
+    if (kind === 'car') {
+      if (!getVal('pickup')) add('pickup', 'Please tell us your pickup point.');
+      if (!getNum('passengers') || getNum('passengers') < 1)
+        add('passengers', 'Please tell us how many passengers.');
+    }
+    if (kind === 'temples') {
+      if (!getNum('people') || getNum('people') < 1)
+        add('people', 'Please tell us how many people.');
+    }
+    if (Object.keys(errs).length > 0) {
+      setFieldErrors(errs);
+      setError(errs[first[0]]);
+      document.getElementById(first[0])?.focus({ preventScroll: false });
       return;
     }
+    setFieldErrors({});
     setError('');
     const lines = [
       config.greeting,
@@ -363,26 +439,52 @@ export default function EnquiryForm({ kind, items }: { kind: EnquiryKind; items:
       `${config.messageLabel}: ${item}`,
       `Name: ${name}`,
       `Phone: ${phone}`,
-      `Preferred date: ${date}`,
     ];
+    if (kind === 'rooms') {
+      lines.push(`Check-in: ${getVal('checkin')}`);
+      lines.push(`Check-out: ${getVal('checkout')}`);
+      lines.push(`Guests: ${getNum('guests')}`);
+    } else {
+      lines.push(`Preferred date: ${date}`);
+    }
     if (kind === 'aarti') lines.push(`Number of members: ${members}`);
+    if (kind === 'car') {
+      lines.push(`Pickup point: ${getVal('pickup')}`);
+      lines.push(`Passengers: ${getNum('passengers')}`);
+    }
+    if (kind === 'temples') lines.push(`Number of people: ${getNum('people')}`);
+    if (kind === 'pinddaan') {
+      const personName = getVal('personName');
+      const gotra = getVal('gotra');
+      lines.push(`Place: ${getVal('place')}`);
+      if (personName) lines.push(`Person: ${personName}`);
+      if (gotra) lines.push(`Gotra: ${gotra}`);
+    }
     if (message) lines.push(`Message: ${message}`);
     const url = `https://wa.me/917518966187?text=${encodeURIComponent(lines.join('\n'))}`;
     window.open(url, '_blank');
+    setSent({ url });
   };
 
+  const resetForm = () => {
+    setSent(null);
+    setFieldErrors({});
+    setError('');
+    setMemberOptions(ALL_MEMBERS);
+    (document.getElementById('enquiryForm') as HTMLFormElement | null)?.reset();
+  };
+
+  const fieldCls = (id: string) => (fieldErrors[id] ? 'field has-error' : 'field');
+
   const itemField = (
-    <div className="field">
+    <div className={fieldCls('item')}>
       <label htmlFor="item">{config.itemLabel} *</label>
       <select
         id="item"
         name="item"
         required
-        onChange={(ev) => {
-          const m = ev.target.value.match(/(3–4|2|5) Members/);
-          const sel = document.getElementById('members') as HTMLSelectElement | null;
-          if (sel && m) sel.value = `${m[1]} Members`;
-        }}
+        aria-invalid={Boolean(fieldErrors.item)}
+        onChange={(ev) => syncMembers(ev.target.value)}
       >
         <option value="">{config.itemPlaceholder}</option>
         {items.map((it) => (
@@ -395,35 +497,103 @@ export default function EnquiryForm({ kind, items }: { kind: EnquiryKind; items:
   );
 
   const nameField = (
-    <div className="field">
+    <div className={fieldCls('name')}>
       <label htmlFor="name">Name *</label>
-      <input type="text" autoComplete="name" id="name" name="name" placeholder={config.namePlaceholder} required />
+      <input type="text" autoComplete="name" id="name" name="name" placeholder={config.namePlaceholder} required aria-invalid={Boolean(fieldErrors.name)} />
     </div>
   );
 
   const phoneField = (
-    <div className="field">
+    <div className={fieldCls('phone')}>
       <label htmlFor="phone">Phone / WhatsApp *</label>
-      <input type="tel" autoComplete="tel" id="phone" name="phone" placeholder={config.phonePlaceholder} required />
+      <input type="tel" autoComplete="tel" id="phone" name="phone" placeholder={config.phonePlaceholder} required aria-invalid={Boolean(fieldErrors.phone)} />
     </div>
   );
 
   const dateField = (
-    <div className="field">
+    <div className={fieldCls('date')}>
       <label htmlFor="date">Preferred date *</label>
-      <input type="date" id="date" name="date" required />
+      <input type="date" id="date" name="date" required aria-invalid={Boolean(fieldErrors.date)} />
+    </div>
+  );
+
+  const guestsField = (
+    <div className={fieldCls('guests')}>
+      <label htmlFor="guests">Guests *</label>
+      <input type="number" min={1} id="guests" name="guests" placeholder="e.g. 2" required aria-invalid={Boolean(fieldErrors.guests)} />
+    </div>
+  );
+
+  const checkinField = (
+    <div className={fieldCls('checkin')}>
+      <label htmlFor="checkin">Check-in date *</label>
+      <input type="date" id="checkin" name="checkin" required aria-invalid={Boolean(fieldErrors.checkin)} />
+    </div>
+  );
+
+  const checkoutField = (
+    <div className={fieldCls('checkout')}>
+      <label htmlFor="checkout">Check-out date *</label>
+      <input type="date" id="checkout" name="checkout" required aria-invalid={Boolean(fieldErrors.checkout)} />
+    </div>
+  );
+
+  const pickupField = (
+    <div className={fieldCls('pickup')}>
+      <label htmlFor="pickup">Pickup point *</label>
+      <input type="text" id="pickup" name="pickup" placeholder="e.g. Varanasi airport, hotel name" required aria-invalid={Boolean(fieldErrors.pickup)} />
+    </div>
+  );
+
+  const passengersField = (
+    <div className={fieldCls('passengers')}>
+      <label htmlFor="passengers">Passengers *</label>
+      <input type="number" min={1} id="passengers" name="passengers" placeholder="e.g. 3" required aria-invalid={Boolean(fieldErrors.passengers)} />
+    </div>
+  );
+
+  const peopleField = (
+    <div className={fieldCls('people')}>
+      <label htmlFor="people">Number of people *</label>
+      <input type="number" min={1} id="people" name="people" placeholder="e.g. 4" required aria-invalid={Boolean(fieldErrors.people)} />
+    </div>
+  );
+
+  const personNameField = (
+    <div className="field">
+      <label htmlFor="personName">Name of the person</label>
+      <input type="text" id="personName" name="personName" placeholder="For whom the Pind Daan is done (optional)" />
+    </div>
+  );
+
+  const gotraField = (
+    <div className="field">
+      <label htmlFor="gotra">Gotra</label>
+      <input type="text" id="gotra" name="gotra" placeholder="Gotra (optional)" />
+    </div>
+  );
+
+  const placeField = (
+    <div className="field">
+      <label htmlFor="place">Place</label>
+      <select id="place" name="place" defaultValue="Varanasi">
+        <option value="Gaya">Gaya</option>
+        <option value="Varanasi">Varanasi</option>
+        <option value="Prayagraj">Prayagraj</option>
+      </select>
     </div>
   );
 
   const messageField = (
     <div className="field">
       <label htmlFor="message">Message (optional)</label>
-      <textarea id="message" name="message" placeholder={config.messagePlaceholder} />
+      <span className="field-hint">{config.messageHint}</span>
+      <textarea id="message" name="message" placeholder="Anything we should know?" />
     </div>
   );
 
   return (
-    <section className={config.darkSection ? 'section dark' : 'section'} id="enquire">
+    <section className={config.darkSection ? 'section dark' : 'section'}>
       <div className="wrap enquiry-grid">
         <div className="enquiry-info">
           <p className="eyebrow">{config.eyebrow}</p>
@@ -434,9 +604,22 @@ export default function EnquiryForm({ kind, items }: { kind: EnquiryKind; items:
               <div key={i}>{line}</div>
             ))}
           </div>
+          <div className="enquiry-after">
+            <h3>What happens next</h3>
+            <ul>
+              <li>Send the form — it opens WhatsApp with your enquiry filled in.</li>
+              <li>We usually reply within 12 hours.</li>
+              <li>We confirm your booking on call.</li>
+            </ul>
+            <p>
+              Bookings open 7:00 am to 6:00 pm, 7 days a week.
+              <br />
+              Contact person: Gaurav Pandey — Reg. No. UDYAM-UP-75-0105673
+            </p>
+          </div>
           {config.closing ? <p>{config.closing}</p> : null}
         </div>
-        <div className="form-card">
+        <div className="form-card" id="enquire">
           {config.formTitle ? <h3>{config.formTitle}</h3> : null}
           <p className="form-sub">{config.formSub}</p>
           <form id="enquiryForm" noValidate onSubmit={handleSubmit}>
@@ -449,10 +632,10 @@ export default function EnquiryForm({ kind, items }: { kind: EnquiryKind; items:
                 </div>
                 <div className="form-row">
                   {dateField}
-                  <div className="field">
+                  <div className={fieldCls('members')}>
                     <label htmlFor="members">Number of members</label>
-                    <select id="members" name="members">
-                      {config.membersOptions?.map((m) => (
+                    <select id="members" name="members" aria-invalid={Boolean(fieldErrors.members)}>
+                      {memberOptions.map((m) => (
                         <option key={m} value={m}>
                           {m}
                         </option>
@@ -484,26 +667,67 @@ export default function EnquiryForm({ kind, items }: { kind: EnquiryKind; items:
                 </div>
               </>
             )}
+            {config.layout === 'rooms' && (
+              <>
+                <div className="form-row">
+                  {itemField}
+                  {nameField}
+                </div>
+                <div className="form-row">
+                  {phoneField}
+                  {guestsField}
+                </div>
+                <div className="form-row">
+                  {checkinField}
+                  {checkoutField}
+                </div>
+              </>
+            )}
+            {kind === 'car' && (
+              <div className="form-row">
+                {pickupField}
+                {passengersField}
+              </div>
+            )}
+            {kind === 'temples' && peopleField}
+            {kind === 'pinddaan' && (
+              <>
+                <div className="form-row">
+                  {personNameField}
+                  {gotraField}
+                </div>
+                {placeField}
+              </>
+            )}
             {messageField}
             <div role="alert" className={error ? 'form-error show' : 'form-error'}>{error}</div>
-            <div className="form-actions">
-              <button type="submit" className="btn">
-                {config.submitLabel}
-              </button>
-              <div className="form-alt">
-                <a
-                  className="btn-outline"
-                  href="https://wa.me/917518966187"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  Chat on WhatsApp
+            {sent ? (
+              <div className="sent-box" role="status">
+                <p>
+                  <b>WhatsApp has opened. Press send there to finish.</b>
+                </p>
+                <p>Your enquiry is filled in — just press send in WhatsApp.</p>
+                <a className="btn-outline" href={sent.url} target="_blank" rel="noopener">
+                  Open WhatsApp again
                 </a>
-                <a className="btn-outline" href="tel:+917518966187">
-                  Call +91 75189 66187
-                </a>
+                <button type="button" className="link-btn" onClick={resetForm}>
+                  Make another enquiry
+                </button>
               </div>
-            </div>
+            ) : (
+              <div className="form-actions">
+                <button type="submit" className="btn">
+                  {config.submitLabel}
+                </button>
+                <p className="form-alt-line">
+                  Prefer to talk? <a href="tel:+917518966187">Call +91 75189 66187</a> or{' '}
+                  <a href="https://wa.me/917518966187" target="_blank" rel="noopener">
+                    chat on WhatsApp
+                  </a>
+                  .
+                </p>
+              </div>
+            )}
             <p className="form-note">{config.formNote}</p>
           </form>
         </div>

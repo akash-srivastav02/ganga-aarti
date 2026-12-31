@@ -1,9 +1,10 @@
 import './globals.css';
 import type { ReactNode } from 'react';
+import HashScroller from '../components/HashScroller';
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <link rel="icon" type="image/svg+xml" href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/brand/favicon.svg`} />
         <link rel="apple-touch-icon" href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/brand/app-icon.png`} />
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body>
+        <HashScroller />
         {children}
         <a
           className="float-btn float-wa"

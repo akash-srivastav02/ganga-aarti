@@ -3,7 +3,7 @@ import Link from 'next/link';
 const FB_URL = 'https://www.facebook.com/gaurav.gauravpandey.73';
 const IG_URL = 'https://www.instagram.com/pandit_gaurav_pandey_/';
 
-export default function Footer() {
+export default function Footer({ ctaHref = '#enquire' }: { ctaHref?: string }) {
   return (
     <footer className="new-footer">
       {/* CTA band */}
@@ -16,7 +16,7 @@ export default function Footer() {
             </h2>
             <p>Enquire now — we confirm your booking on call.</p>
           </div>
-          <Link className="foot-cta-btn" href="/#enquire">
+          <Link className="foot-cta-btn" href={ctaHref}>
             Enquire Now →
           </Link>
         </div>
@@ -28,7 +28,7 @@ export default function Footer() {
           <h3>About Us</h3>
           <p>
             Ganga Aarti plays a key role in connecting the devotees with the Avimukta Kashi
-            Kshetra and facilitating to them the Worship, Puja, Yatra, and seeing the holly ganga
+            Kshetra and facilitating to them the Worship, Puja, Yatra, and seeing the holy ganga
             aarti.
           </p>
           <div className="foot-social-row">
@@ -61,52 +61,15 @@ export default function Footer() {
 
         <nav className="foot-col" aria-label="Explore">
           <h3>Explore</h3>
-          <Link href="/">
-            <span className="om">ॐ</span>Home
-          </Link>
-          <Link href="/about">
-            <span className="om">ॐ</span>About
-          </Link>
-          <Link href="/gallery">
-            <span className="om">ॐ</span>Gallery
-          </Link>
-          <Link href="/puja">
-            <span className="om">ॐ</span>Pujas
-          </Link>
-          <Link href="/temples">
-            <span className="om">ॐ</span>Temples
-          </Link>
-          <Link href="/book-a-car">
-            <span className="om">ॐ</span>Book a Car
-          </Link>
-          <Link href="/rooms-suites">
-            <span className="om">ॐ</span>Rooms &amp; Suites
-          </Link>
-          <Link href="/pind-daan">
-            <span className="om">ॐ</span>Pind Daan
-          </Link>
-        </nav>
-
-        <nav className="foot-col" aria-label="Our Services">
-          <h3>Our Services</h3>
-          <Link href="/puja">
-            <span className="om">ॐ</span>Pujas
-          </Link>
-          <Link href="/temples">
-            <span className="om">ॐ</span>Temples
-          </Link>
-          <Link href="/book-a-car">
-            <span className="om">ॐ</span>Book a Car
-          </Link>
-          <Link href="/rooms-suites">
-            <span className="om">ॐ</span>Rooms &amp; Suites
-          </Link>
-          <Link href="/#packages">
-            <span className="om">ॐ</span>Boat Booking
-          </Link>
-          <Link href="/pind-daan">
-            <span className="om">ॐ</span>Pind Daan
-          </Link>
+          <Link href="/">Home</Link>
+          <Link href="/about">About</Link>
+          <Link href="/gallery">Gallery</Link>
+          <Link href="/puja">Pujas</Link>
+          <Link href="/temples">Temples</Link>
+          <Link href="/book-a-car">Book a Car</Link>
+          <Link href="/rooms-suites">Rooms &amp; Suites</Link>
+          <Link href="/pind-daan">Pind Daan</Link>
+          <Link href="/#packages">Boat Booking</Link>
         </nav>
 
         <div className="foot-col foot-contact">
@@ -120,7 +83,7 @@ export default function Footer() {
           </p>
           <p>
             <span className="foot-ico">☎</span>
-            <a href="tel:8810701731">88107 01731</a>
+            <a href="tel:+918810701731">+91 88107 01731</a>
           </p>
           <p>
             <span className="foot-ico">✉</span>
@@ -151,13 +114,12 @@ export default function Footer() {
       <div className="foot-bar">
         <div className="wrap foot-bar-inner">
           <p className="foot-copy">
-            COPYRIGHT © GANGA AARTI - <span className="foot-year">2023</span>
+            COPYRIGHT © GANGA AARTI - <span className="foot-year">2026</span>
           </p>
           <div className="foot-centre">
             <div className="foot-logo-panel">
-              <span>GangaAarti</span>
+              <span>Ganga Aarti</span>
             </div>
-            <p className="foot-note">✦ &nbsp;No payment online — enquire only</p>
           </div>
         </div>
       </div>

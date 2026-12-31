@@ -30,7 +30,7 @@ export default function PujaPage() {
         <section className="hero">
           <img
             className="hero-photo"
-            src={`${BASE_PATH}/images/puja-hero.jpg`}
+            src={`${BASE_PATH}/images/puja-hero.jpg`} width={1800} height={900}
             alt="Priest performing a puja with flowers and diyas at a Varanasi temple"
           />
           <div className="hero-inner">
@@ -65,7 +65,7 @@ export default function PujaPage() {
                   <b>Complete</b> Samagri
                 </span>
                 <span className="chip">
-                  <b>No payment now</b> — enquire first
+                  <b>Enquire first</b> — we confirm your booking on call
                 </span>
               </div>
               <p className="hero-note">Kashi Vishwanath Temple, Varanasi</p>
@@ -90,7 +90,7 @@ export default function PujaPage() {
               <article className="card">
                 <EnquireButton item="Rudrabhishek" className="img-btn" label="Enquire about Rudrabhishek">
                   <img loading="lazy"
-                    src={`${BASE_PATH}/images/puja-rudrabhishek.jpg`}
+                    src={`${BASE_PATH}/images/puja-rudrabhishek.jpg`} width={1200} height={800}
                     alt="Rudrabhishek puja at Kashi Vishwanath Temple"
                   />
                 </EnquireButton>
@@ -99,7 +99,9 @@ export default function PujaPage() {
                   <p className="meta">Kashi Vishwanath Temple</p>
                   <p className="meta">1.5 Hours</p>
                   <div className="card-actions">
-                    <EnquireButton item="Rudrabhishek" />
+                    <EnquireButton item="Rudrabhishek">
+                      Ask about this puja →
+                    </EnquireButton>
                   </div>
                 </div>
               </article>
@@ -107,7 +109,7 @@ export default function PujaPage() {
               <article className="card">
                 <EnquireButton item="Mangala Aarti Puja" className="img-btn" label="Enquire about Mangala Aarti Puja">
                   <img loading="lazy"
-                    src={`${BASE_PATH}/images/puja-mangala-aarti.jpg`}
+                    src={`${BASE_PATH}/images/puja-mangala-aarti.jpg`} width={1200} height={800}
                     alt="Mangala Aarti Puja at Kashi Vishwanath Temple"
                   />
                 </EnquireButton>
@@ -116,7 +118,9 @@ export default function PujaPage() {
                   <p className="meta">Kashi Vishwanath Temple</p>
                   <p className="meta">45 Minutes</p>
                   <div className="card-actions">
-                    <EnquireButton item="Mangala Aarti Puja" />
+                    <EnquireButton item="Mangala Aarti Puja">
+                      Ask about this puja →
+                    </EnquireButton>
                   </div>
                 </div>
               </article>
@@ -124,7 +128,7 @@ export default function PujaPage() {
               <article className="card">
                 <EnquireButton item="Maha Mrityunjaya Jaap" className="img-btn" label="Enquire about Maha Mrityunjaya Jaap">
                   <img loading="lazy"
-                    src={`${BASE_PATH}/images/puja-maha-mrityunjaya.jpg`}
+                    src={`${BASE_PATH}/images/puja-maha-mrityunjaya.jpg`} width={1200} height={800}
                     alt="Maha Mrityunjaya Jaap"
                   />
                 </EnquireButton>
@@ -133,7 +137,9 @@ export default function PujaPage() {
                   <p className="meta">At Your Stay / Kashi Vishwanath</p>
                   <p className="meta">2 Hours</p>
                   <div className="card-actions">
-                    <EnquireButton item="Maha Mrityunjaya Jaap" />
+                    <EnquireButton item="Maha Mrityunjaya Jaap">
+                      Ask about this puja →
+                    </EnquireButton>
                   </div>
                 </div>
               </article>
@@ -141,7 +147,7 @@ export default function PujaPage() {
               <article className="card">
                 <EnquireButton item="Satyanarayan Katha" className="img-btn" label="Enquire about Satyanarayan Katha">
                   <img loading="lazy"
-                    src={`${BASE_PATH}/images/puja-satyanarayan.jpg`}
+                    src={`${BASE_PATH}/images/puja-satyanarayan.jpg`} width={1200} height={800}
                     alt="Satyanarayan Katha"
                   />
                 </EnquireButton>
@@ -150,7 +156,9 @@ export default function PujaPage() {
                   <p className="meta">Your Home / Ghat Venue</p>
                   <p className="meta">1.5 Hours</p>
                   <div className="card-actions">
-                    <EnquireButton item="Satyanarayan Katha" />
+                    <EnquireButton item="Satyanarayan Katha">
+                      Ask about this puja →
+                    </EnquireButton>
                   </div>
                 </div>
               </article>
@@ -158,7 +166,7 @@ export default function PujaPage() {
               <article className="card">
                 <EnquireButton item="Ganga Aarti Puja" className="img-btn" label="Enquire about Ganga Aarti Puja">
                   <img loading="lazy"
-                    src={`${BASE_PATH}/images/puja-ganga-aarti.jpg`}
+                    src={`${BASE_PATH}/images/puja-ganga-aarti.jpg`} width={1200} height={800}
                     alt="Ganga Aarti Puja at Dashashwamedh Ghat"
                   />
                 </EnquireButton>
@@ -167,7 +175,9 @@ export default function PujaPage() {
                   <p className="meta">Dashashwamedh Ghat</p>
                   <p className="meta">1 Hour</p>
                   <div className="card-actions">
-                    <EnquireButton item="Ganga Aarti Puja" />
+                    <EnquireButton item="Ganga Aarti Puja">
+                      Ask about this puja →
+                    </EnquireButton>
                   </div>
                 </div>
               </article>
@@ -175,7 +185,7 @@ export default function PujaPage() {
               <article className="card">
                 <EnquireButton item="Kashi Vishwanath Darshan Puja" className="img-btn" label="Enquire about Kashi Vishwanath Darshan Puja">
                   <img loading="lazy"
-                    src={`${BASE_PATH}/images/puja-darshan.jpg`}
+                    src={`${BASE_PATH}/images/puja-darshan.jpg`} width={1200} height={800}
                     alt="Kashi Vishwanath Darshan Puja"
                   />
                 </EnquireButton>
@@ -184,11 +194,52 @@ export default function PujaPage() {
                   <p className="meta">Kashi Vishwanath Temple</p>
                   <p className="meta">1 Hour</p>
                   <div className="card-actions">
-                    <EnquireButton item="Kashi Vishwanath Darshan Puja" />
+                    <EnquireButton item="Kashi Vishwanath Darshan Puja">
+                      Ask about this puja →
+                    </EnquireButton>
                   </div>
                 </div>
               </article>
             </div>
+          </div>
+        </section>
+
+        {/* AT A GLANCE */}
+        <section className="section">
+          <div className="wrap">
+            <div className="section-head">
+              <div className="ornament">✦</div>
+              <h2>
+                Every Puja at a <em>Glance</em>
+              </h2>
+              <p>Where each puja is performed, and how long it takes.</p>
+            </div>
+            <ul className="distinct-list">
+              <li>
+                <b>Rudrabhishek</b> — Kashi Vishwanath Temple{' '}
+                <span className="gold">• 1.5 Hours</span>
+              </li>
+              <li>
+                <b>Mangala Aarti Puja</b> — Kashi Vishwanath Temple{' '}
+                <span className="gold">• 45 Minutes</span>
+              </li>
+              <li>
+                <b>Maha Mrityunjaya Jaap</b> — At Your Stay / Kashi Vishwanath{' '}
+                <span className="gold">• 2 Hours</span>
+              </li>
+              <li>
+                <b>Satyanarayan Katha</b> — Your Home / Ghat Venue{' '}
+                <span className="gold">• 1.5 Hours</span>
+              </li>
+              <li>
+                <b>Ganga Aarti Puja</b> — Dashashwamedh Ghat{' '}
+                <span className="gold">• 1 Hour</span>
+              </li>
+              <li>
+                <b>Kashi Vishwanath Darshan Puja</b> — Kashi Vishwanath Temple{' '}
+                <span className="gold">• 1 Hour</span>
+              </li>
+            </ul>
           </div>
         </section>
 

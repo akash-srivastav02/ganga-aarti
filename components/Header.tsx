@@ -20,6 +20,8 @@ const NAV: { key: NavKey; href: string; label: string }[] = [
 export default function Header({ active }: { active: NavKey }) {
   const navRef = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  // About and Gallery have no enquiry form — send their Enquire buttons to the Home form.
+  const enquireHref = active === 'about' || active === 'gallery' ? '/#enquire' : '#enquire';
   // keep the current page visible in the scrolling nav on phones
   useEffect(() => {
     const nav = navRef.current;
@@ -64,7 +66,7 @@ export default function Header({ active }: { active: NavKey }) {
               </Link>
             ))}
           </nav>
-          <a className="btn btn-sm" href="#enquire">
+          <a className="btn btn-sm" href={enquireHref}>
             Enquire now
           </a>
         </div>
@@ -87,7 +89,7 @@ export default function Header({ active }: { active: NavKey }) {
           </svg>
           <span>WhatsApp</span>
         </a>
-        <a href="#enquire" aria-label="Enquire now">
+        <a href={enquireHref} aria-label="Enquire now">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
           </svg>
